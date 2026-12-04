@@ -1,0 +1,3759 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tekenstrijd (2 t/m 30 Spelers) — QR & Online</title>
+    <!-- Google Fonts: Fredoka & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --secondary: #f59e0b;
+            --secondary-dark: #d97706;
+            --success: #10b981;
+            --success-dark: #059669;
+            --danger: #ef4444;
+            --danger-dark: #b91c1c;
+            --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 50%, #fce7f3 100%);
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .app-card {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 780px;
+            border-radius: 28px;
+            padding: 18px 16px;
+            box-shadow: 0 20px 40px rgba(30, 41, 59, 0.14), 0 4px 12px rgba(30, 41, 59, 0.06);
+            border: 4px solid #ffffff;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Bovenste statusbalk */
+        .top-status-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            flex-wrap: wrap;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 11px;
+            border-radius: 20px;
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .status-pill.cloud-ok {
+            background: #dcfce7;
+            color: #166534;
+            border: 1.5px solid #86efac;
+        }
+
+        .status-pill.local-demo {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1.5px solid #fcd34d;
+        }
+
+        .btn-back-home {
+            background: #f1f5f9;
+            border: none;
+            color: #475569;
+            font-weight: 800;
+            font-size: 0.8rem;
+            padding: 6px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        /* Titels */
+        .title-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        h1 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.4;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        /* Knoppen */
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 18px;
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: #ffffff;
+            background: var(--primary);
+            box-shadow: 0 5px 0 var(--primary-dark);
+            cursor: pointer;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.15s ease;
+            margin-top: 10px;
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 var(--primary-dark);
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .btn-success {
+            background: var(--success);
+            box-shadow: 0 5px 0 var(--success-dark);
+        }
+        .btn-success:active:not(:disabled) {
+            box-shadow: 0 1px 0 var(--success-dark);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: #451a03;
+            box-shadow: 0 5px 0 var(--secondary-dark);
+        }
+        .btn-secondary:active:not(:disabled) {
+            box-shadow: 0 1px 0 var(--secondary-dark);
+        }
+
+        .btn-outline {
+            background: #ffffff;
+            color: var(--primary);
+            border: 2.5px solid #cbd5e1;
+            box-shadow: 0 4px 0 #cbd5e1;
+        }
+        .btn-outline:active:not(:disabled) {
+            box-shadow: 0 1px 0 #cbd5e1;
+        }
+
+        .btn-compact {
+            padding: 9px 13px;
+            font-size: 0.86rem;
+            border-radius: 14px;
+            margin-top: 0;
+            width: auto;
+        }
+
+        /* Panels & Inputs */
+        .panel-box {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 14px;
+            margin-bottom: 11px;
+        }
+
+        .qr-welcome-banner {
+            background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+            border: 3px solid var(--primary);
+            border-radius: 22px;
+            padding: 16px;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 900;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 15px;
+            border: 2.5px solid #cbd5e1;
+            background: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-main);
+            outline: none;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .text-input:focus {
+            border-color: var(--primary);
+        }
+
+        .custom-word-box {
+            background: #fffbeb;
+            border: 2px dashed #f59e0b;
+            border-radius: 15px;
+            padding: 10px 12px;
+            margin: 10px 0;
+        }
+
+        .custom-word-box .text-input {
+            border-color: #fcd34d;
+            font-size: 0.96rem;
+            padding: 9px 12px;
+        }
+
+        .join-row {
+            display: flex;
+            gap: 8px;
+            align-items: stretch;
+        }
+
+        .code-input {
+            width: 132px;
+            text-align: center;
+            letter-spacing: 4px;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .divider-or {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #64748b;
+            font-size: 0.76rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin: 12px 0;
+            text-align: center;
+        }
+
+        .divider-or::before,
+        .divider-or::after {
+            content: "";
+            flex: 1;
+            height: 2px;
+            background: #e2e8f0;
+        }
+
+        .toast-msg {
+            background: #fee2e2;
+            border: 2px solid var(--danger);
+            color: #991b1b;
+            font-weight: 800;
+            font-size: 0.86rem;
+            padding: 10px 12px;
+            border-radius: 14px;
+            text-align: center;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .info-banner-subtle {
+            background: #fffbeb;
+            border: 1.5px solid #fcd34d;
+            color: #92400e;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 9px 12px;
+            border-radius: 13px;
+            margin-top: 10px;
+            line-height: 1.38;
+        }
+
+        /* QR-Code & Host Lobby Kaart */
+        .qr-lobby-card {
+            background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+            border: 3px dashed var(--primary);
+            border-radius: 22px;
+            padding: 14px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        @media (min-width: 540px) {
+            .qr-lobby-card {
+                flex-direction: row;
+                justify-content: space-around;
+                text-align: left;
+            }
+        }
+
+        .qr-canvas-frame {
+            background: #ffffff;
+            padding: 10px;
+            border-radius: 18px;
+            border: 3px solid #ffffff;
+            box-shadow: 0 6px 16px rgba(30, 41, 59, 0.14);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .qr-canvas-frame canvas {
+            width: 156px !important;
+            height: 156px !important;
+            display: block;
+            image-rendering: pixelated;
+        }
+
+        .qr-scan-caption {
+            font-size: 0.72rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .room-details-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        @media (min-width: 540px) {
+            .room-details-col {
+                align-items: flex-start;
+                text-align: left;
+            }
+        }
+
+        .big-room-code {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: 7px;
+            color: var(--primary);
+            line-height: 1.05;
+            margin: 2px 0 8px;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .lobby-btn-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* Categorie-knoppen */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        @media (min-width: 480px) {
+            .category-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .cat-pill {
+            padding: 8px 5px;
+            border-radius: 12px;
+            border: 2px solid #cbd5e1;
+            background: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--text-main);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.12s ease;
+        }
+
+        .cat-pill.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary-dark);
+            box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
+        }
+
+        .lobby-players-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+            max-height: 21dvh;
+            overflow-y: auto;
+            padding: 2px;
+            margin-bottom: 10px;
+        }
+
+        @media (min-width: 480px) {
+            .lobby-players-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .lobby-player-chip {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 13px;
+            padding: 6px 8px;
+            font-weight: 800;
+            font-size: 0.84rem;
+            overflow: hidden;
+        }
+
+        .lobby-player-chip span.name-txt {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .player-badge {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            color: white;
+            font-weight: 900;
+            font-size: 0.76rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .time-pills {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .time-pill {
+            padding: 9px 4px;
+            border-radius: 12px;
+            border: 2px solid #cbd5e1;
+            background: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--text-main);
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .time-pill.active {
+            background: var(--secondary);
+            color: #451a03;
+            border-color: var(--secondary-dark);
+        }
+
+        /* Pass & Play Setup */
+        .stepper-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stepper-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 0 var(--primary-dark);
+        }
+
+        .count-badge-num {
+            font-size: 1.25rem;
+            font-weight: 900;
+            min-width: 32px;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        .preset-pills {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 5px;
+            margin: 8px 0 10px;
+        }
+
+        .preset-pill {
+            padding: 6px 4px;
+            border-radius: 11px;
+            border: 2px solid #cbd5e1;
+            background: #ffffff;
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: var(--text-main);
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .preset-pill.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .players-collapse-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f1f5f9;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 8px 12px;
+            margin-bottom: 6px;
+            cursor: pointer;
+            font-weight: 800;
+            font-size: 0.84rem;
+            color: var(--text-main);
+        }
+
+        .players-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+            max-height: 20dvh;
+            overflow-y: auto;
+            padding: 3px 2px;
+            margin-bottom: 6px;
+        }
+
+        @media (min-width: 480px) {
+            .players-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .player-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 13px;
+            padding: 5px 9px;
+        }
+
+        .player-row input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--text-main);
+            outline: none;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        /* Doorgeef-scherm */
+        .pass-screen-body {
+            text-align: center;
+            padding: 14px 6px;
+        }
+
+        .pass-icon-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #fef3c7;
+            border: 4px solid var(--secondary);
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: gentleBounce 2s infinite ease-in-out;
+        }
+
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .pass-step-tag {
+            display: inline-block;
+            background: #e0e7ff;
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 0.84rem;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+
+        .privacy-banner {
+            background: #fffbeb;
+            border: 2px dashed #f59e0b;
+            color: #92400e;
+            padding: 13px;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 0.94rem;
+            margin: 12px 0 18px;
+            line-height: 1.4;
+        }
+
+        /* Tekenscherm */
+        .draw-top-bar {
+            background: var(--primary);
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 8px 11px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .prompt-container {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .prompt-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .prompt-sub {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            opacity: 0.92;
+            font-weight: 800;
+        }
+
+        .cat-badge-mini {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 8px;
+        }
+
+        .prompt-word-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 2px;
+        }
+
+        .prompt-word {
+            font-size: 1.12rem;
+            font-weight: 900;
+            color: #fef08a;
+            line-height: 1.2;
+            word-wrap: break-word;
+        }
+
+        .eye-toggle-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #ffffff;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .clock-badge {
+            background: #312e81;
+            border: 2px solid #fef08a;
+            color: #fef08a;
+            font-size: 1.1rem;
+            font-weight: 900;
+            padding: 5px 9px;
+            border-radius: 13px;
+            min-width: 54px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .clock-badge.danger {
+            background: var(--danger);
+            color: #ffffff;
+            border-color: #ffffff;
+            animation: pulseClock 0.65s infinite alternate;
+        }
+
+        @keyframes pulseClock {
+            from { transform: scale(1); }
+            to { transform: scale(1.07); }
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 7px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 100%;
+            background: var(--success);
+            transition: width 0.3s linear, background-color 0.3s ease;
+        }
+
+        .canvas-box {
+            position: relative;
+            width: 100%;
+            height: 38dvh;
+            min-height: 235px;
+            max-height: 360px;
+            background: #ffffff;
+            border: 3px solid #cbd5e1;
+            border-radius: 18px;
+            overflow: hidden;
+            touch-action: none;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        #drawCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        .waiting-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.96);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            z-index: 20;
+        }
+
+        /* Tekengereedschap */
+        .toolbar {
+            margin-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .colors-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 5px;
+            justify-items: center;
+            align-items: center;
+        }
+
+        .color-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 2.5px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.18);
+            cursor: pointer;
+            transition: transform 0.1s ease, border-color 0.1s ease;
+            padding: 0;
+        }
+
+        @media (min-width: 420px) {
+            .color-btn {
+                width: 30px;
+                height: 30px;
+            }
+        }
+
+        .color-btn.active {
+            transform: scale(1.22);
+            border-color: var(--text-main);
+            box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--primary);
+        }
+
+        .custom-color-wrap {
+            position: relative;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: conic-gradient(#ef4444, #f59e0b, #facc15, #10b981, #06b6d4, #3b82f6, #8b5cf6, #ec4899, #ef4444);
+            border: 2.5px solid #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.24);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            overflow: hidden;
+            transition: transform 0.1s ease;
+        }
+
+        @media (min-width: 420px) {
+            .custom-color-wrap {
+                width: 30px;
+                height: 30px;
+            }
+        }
+
+        .custom-color-wrap.active {
+            transform: scale(1.22);
+            box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--primary);
+        }
+
+        .custom-color-wrap input[type="color"] {
+            position: absolute;
+            inset: -6px;
+            width: 44px;
+            height: 44px;
+            opacity: 0;
+            cursor: pointer;
+            border: none;
+        }
+
+        .custom-color-plus {
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 0.92rem;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.75);
+            pointer-events: none;
+        }
+
+        .tools-bottom-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .sizes-group {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            background: #f1f5f9;
+            padding: 3px 5px;
+            border-radius: 12px;
+        }
+
+        .brush-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .brush-btn.active {
+            background: #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+        }
+
+        .dot-preview {
+            background: var(--text-main);
+            border-radius: 50%;
+        }
+
+        .action-chips-group {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .action-chip {
+            padding: 7px 9px;
+            border-radius: 11px;
+            border: 2px solid #e2e8f0;
+            background: #f8fafc;
+            font-weight: 800;
+            font-size: 0.78rem;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .action-chip:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .action-chip.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .action-chip.bucket-active {
+            background: #0284c7;
+            color: #ffffff;
+            border-color: #0369a1;
+        }
+
+        .action-chip.danger-chip {
+            color: var(--danger);
+            border-color: #fecaca;
+            background: #fef2f2;
+        }
+
+        .action-chip.danger-confirm {
+            background: var(--danger);
+            color: #ffffff;
+            border-color: var(--danger-dark);
+        }
+
+        /* OVERZICHTS- & ANONIEME TOP-3 STEMGALERIJ */
+        .voter-header {
+            background: #eef2ff;
+            border: 2px solid var(--primary);
+            border-radius: 16px;
+            padding: 9px 12px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .anon-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #e0e7ff;
+            color: var(--primary-dark);
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 9px;
+            margin-top: 2px;
+        }
+
+        .top3-status-pills {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .pt-slot-pill {
+            font-size: 0.74rem;
+            font-weight: 900;
+            padding: 4px 8px;
+            border-radius: 10px;
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            color: #64748b;
+        }
+
+        .pt-slot-pill.assigned-15 {
+            background: #fef3c7;
+            border-color: #f59e0b;
+            color: #92400e;
+        }
+
+        .pt-slot-pill.assigned-10 {
+            background: #f1f5f9;
+            border-color: #64748b;
+            color: #1e293b;
+        }
+
+        .pt-slot-pill.assigned-5 {
+            background: #ffedd5;
+            border-color: #ea580c;
+            color: #9a3412;
+        }
+
+        .overview-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 7px;
+            max-height: 54dvh;
+            overflow-y: auto;
+            padding: 3px;
+            margin-bottom: 10px;
+        }
+
+        @media (min-width: 440px) {
+            .overview-gallery-grid.cols-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .overview-gallery-grid.cols-4 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (min-width: 580px) {
+            .overview-gallery-grid.cols-5 {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+
+        .art-tile {
+            background: #f8fafc;
+            border: 2.5px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .art-tile.is-mine {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            opacity: 0.72;
+        }
+
+        .art-tile.picked-15 {
+            border-color: #f59e0b;
+            background: #fffbeb;
+            box-shadow: 0 3px 10px rgba(245, 158, 11, 0.22);
+        }
+
+        .art-tile.picked-10 {
+            border-color: #64748b;
+            background: #f1f5f9;
+            box-shadow: 0 3px 10px rgba(100, 116, 139, 0.2);
+        }
+
+        .art-tile.picked-5 {
+            border-color: #ea580c;
+            background: #fff7ed;
+            box-shadow: 0 3px 10px rgba(234, 88, 12, 0.2);
+        }
+
+        .art-img-wrap {
+            width: 100%;
+            position: relative;
+            margin-bottom: 5px;
+            cursor: pointer;
+        }
+
+        .art-img-wrap img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: contain;
+            background: #ffffff;
+            border-radius: 9px;
+            border: 1px solid #e2e8f0;
+            display: block;
+        }
+
+        .zoom-hint-btn {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: rgba(30, 41, 59, 0.72);
+            color: #ffffff;
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .anon-label {
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: #475569;
+            margin-bottom: 4px;
+        }
+
+        .mine-tag {
+            font-size: 0.68rem;
+            font-weight: 800;
+            color: #64748b;
+            background: #e2e8f0;
+            padding: 5px 4px;
+            border-radius: 8px;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .points-3-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .pt-vote-btn {
+            padding: 6px 2px;
+            border-radius: 9px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            font-size: 0.76rem;
+            font-weight: 900;
+            color: #475569;
+            cursor: pointer;
+            transition: transform 0.08s ease;
+        }
+
+        .pt-vote-btn:active {
+            transform: scale(0.94);
+        }
+
+        .pt-vote-btn.active-15 {
+            background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+            border-color: #b45309;
+            color: #ffffff;
+            box-shadow: 0 2px 5px rgba(217, 119, 6, 0.35);
+        }
+
+        .pt-vote-btn.active-10 {
+            background: linear-gradient(180deg, #94a3b8 0%, #475569 100%);
+            border-color: #334155;
+            color: #ffffff;
+            box-shadow: 0 2px 5px rgba(71, 85, 105, 0.35);
+        }
+
+        .pt-vote-btn.active-5 {
+            background: linear-gradient(180deg, #fb923c 0%, #c2410c 100%);
+            border-color: #9a3412;
+            color: #ffffff;
+            box-shadow: 0 2px 5px rgba(194, 65, 12, 0.35);
+        }
+
+        /* Vergrootglas Modal */
+        .zoom-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.82);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1000;
+        }
+
+        .zoom-modal-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 16px;
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+        }
+
+        .zoom-modal-card img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: contain;
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            margin: 10px 0;
+        }
+
+        /* Podium & Confetti */
+        .confetti-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 999;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            top: -20px;
+            width: 10px;
+            height: 16px;
+            border-radius: 3px;
+            animation: confettiFall linear infinite;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0.85; }
+        }
+
+        .podium-wrap {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 8px;
+            margin: 10px 0 14px;
+        }
+
+        .podium-place {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-width: 0;
+        }
+
+        .podium-player-name {
+            font-weight: 900;
+            font-size: 0.88rem;
+            margin-bottom: 4px;
+            width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .podium-art-thumb {
+            width: 68px;
+            height: 52px;
+            object-fit: contain;
+            background: #ffffff;
+            border-radius: 10px;
+            border: 2.5px solid #ffffff;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.16);
+            margin-bottom: 6px;
+            cursor: pointer;
+        }
+
+        .podium-block {
+            width: 100%;
+            border-radius: 14px 14px 0 0;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+        }
+
+        .rank-1 { height: 104px; background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%); font-size: 1.35rem; }
+        .rank-2 { height: 80px; background: linear-gradient(180deg, #94a3b8 0%, #64748b 100%); font-size: 1.15rem; }
+        .rank-3 { height: 62px; background: linear-gradient(180deg, #d97706 0%, #92400e 100%); font-size: 1.04rem; }
+
+        .podium-score-tag {
+            font-size: 0.78rem;
+            font-weight: 800;
+            margin-top: 2px;
+        }
+
+        .final-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 7px;
+            max-height: 34dvh;
+            overflow-y: auto;
+            margin-bottom: 10px;
+            padding: 2px;
+        }
+
+        @media (min-width: 460px) {
+            .final-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .final-item {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 6px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .final-item img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: contain;
+            background: #ffffff;
+            border-radius: 9px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CSS Confetti Container -->
+    <div id="confettiContainer" class="confetti-layer hidden"></div>
+
+    <!-- Vergrootglas Modal -->
+    <div id="zoomModal" class="zoom-modal hidden">
+        <div class="zoom-modal-card">
+            <h2 id="zoomAuthorTitle" style="margin-bottom:4px;">Kunstwerk</h2>
+            <img id="zoomImageEl" src="" alt="Vergrote tekening">
+            <button type="button" class="btn" id="btnCloseZoom">Sluiten ✖️</button>
+        </div>
+    </div>
+
+    <div class="app-card">
+
+        <!-- Bovenste statusbalk -->
+        <div class="top-status-bar">
+            <div class="status-pill" id="cloudStatusPill">
+                <span id="cloudStatusText">🟡 Lokale Demo-modus</span>
+            </div>
+            <button type="button" class="btn-back-home hidden" id="btnLeaveGame">🏠 Hoofdmenu</button>
+        </div>
+
+        <!-- 1. HOOFDMENU & QR-WELKOMSTSCHERM -->
+        <section id="viewHome">
+            <div class="title-row">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="13.5" cy="6.5" r=".5" fill="#ef4444"></circle>
+                    <circle cx="17.5" cy="10.5" r=".5" fill="#f59e0b"></circle>
+                    <circle cx="8.5" cy="7.5" r=".5" fill="#10b981"></circle>
+                    <circle cx="6.5" cy="12.5" r=".5" fill="#3b82f6"></circle>
+                    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+                </svg>
+                <h1>Tekenstrijd</h1>
+            </div>
+            <p class="subtitle">Teken, vul in met het emmertje en kies anoniem jouw Top 3 (<strong>2 t/m 30 spelers</strong>)!</p>
+
+            <div id="homeAlertBox" class="toast-msg hidden"></div>
+
+            <!-- SPECIAAL WELKOMSTBLOK WANNEER DEELNEMER QR-CODE SCANT (?room=XXXX) -->
+            <div id="qrDirectJoinBanner" class="qr-welcome-banner hidden">
+                <span class="pass-step-tag" style="background:#ffffff; margin-bottom:6px;">📲 QR-Code Gescand</span>
+                <h2 id="qrWelcomeHeading" style="color:var(--primary); margin-bottom:4px;">Welkom in Kamer #0000!</h2>
+                <p style="font-size:0.88rem; color:#475569; font-weight:700; margin-bottom:10px;">
+                    Vul alleen je voornaam in (geen wachtwoord nodig) en doe direct mee!
+                </p>
+                <input type="text" id="inputQrPlayerName" class="text-input" placeholder="Typ hier jouw naam..." maxlength="18" style="text-align:center; font-size:1.15rem;">
+                <button type="button" class="btn btn-success" id="btnQrDirectJoinSubmit" style="font-size:1.12rem;">
+                    🚀 Meedoen met het Spel
+                </button>
+                <button type="button" class="btn-back-home" id="btnCancelQrBanner" style="margin-top:10px; background:#ffffff;">
+                    Of maak zelf een andere kamer aan
+                </button>
+            </div>
+
+            <!-- STANDAARD STARTOPTIES -->
+            <div id="standardHomeOptions">
+                <div class="panel-box" style="margin-bottom:0;">
+                    <label class="field-label" for="inputPlayerName">Jouw Naam (Organisator of Speler)</label>
+                    <input type="text" id="inputPlayerName" class="text-input" placeholder="Bijv. Kees of Emma..." maxlength="18">
+
+                    <button type="button" class="btn" id="btnCreateOnlineRoom">
+                        ✨ Nieuwe Kamer Maken met QR-Code (Host)
+                    </button>
+
+                    <div style="margin-top:11px;">
+                        <label class="field-label" for="inputRoomCode">Of typ een 4-cijferige kamercode</label>
+                        <div class="join-row">
+                            <input type="tel" inputmode="numeric" pattern="[0-9]*" id="inputRoomCode" class="text-input code-input" placeholder="4829" maxlength="4">
+                            <button type="button" class="btn btn-secondary" id="btnJoinOnlineRoom" style="margin-top:0; flex:1;">
+                                Doe Mee 🔑
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="demoModeHintBox" class="info-banner-subtle hidden">
+                        🟡 <strong>Lokale Demo-modus:</strong> Vul bovenaan in <code>index.html</code> jouw gratis Firebase <code>databaseURL</code> in om tot <strong>30 losse telefoons</strong> via de QR-code te laten verbinden!
+                    </div>
+                </div>
+
+                <div class="divider-or">Of speel samen op 1 apparaat (zonder internet)</div>
+
+                <button type="button" class="btn btn-outline" id="btnOpenLocalSetup" style="margin-top:0;">
+                    📱 1 Telefoon / Tablet Doorgeven (Pass & Play)
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. ONLINE LOBBY MET INGEBOUWDE QR-CODE -->
+        <section id="viewOnlineLobby" class="hidden">
+            <h2>Wachtkamer (Max. 30 Spelers)</h2>
+            <p class="subtitle" style="margin-bottom:8px;">Laat de deelnemers de <strong>QR-code scannen</strong> met hun telefooncamera!</p>
+
+            <!-- QR-Code & Kamercode Kaart -->
+            <div class="qr-lobby-card">
+                <div class="qr-canvas-frame">
+                    <canvas id="roomQrCanvas" width="164" height="164"></canvas>
+                    <span class="qr-scan-caption">Scan om mee te doen</span>
+                </div>
+                <div class="room-details-col">
+                    <span class="field-label" style="margin-bottom:0; color:var(--primary);">Kamercode</span>
+                    <div class="big-room-code" id="lobbyRoomCodeDisplay">0000</div>
+                    <p id="lobbyShareUrlPreview" style="font-size:0.75rem; color:#475569; font-weight:700; margin-bottom:8px; word-break:break-all;"></p>
+                    <div class="lobby-btn-row">
+                        <button type="button" class="btn btn-outline btn-compact" id="btnCopyShareLink">
+                            📋 Kopieer Deellink
+                        </button>
+                        <button type="button" class="btn btn-outline btn-compact" id="btnCopyRoomCode">
+                            🔢 Kopieer Code
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                <span class="field-label" style="margin-bottom:0;">Ingelogde deelnemers</span>
+                <span class="status-pill" id="lobbyPlayerCounter">1 / 30 spelers</span>
+            </div>
+
+            <div class="lobby-players-grid" id="lobbyPlayersList"></div>
+
+            <!-- Organisator / Host Instellingen -->
+            <div id="hostControlsPanel" class="panel-box hidden" style="margin-bottom:6px;">
+                <span class="field-label">1. Kies een thema-categorie</span>
+                <div class="category-grid" id="onlineCategoryPills"></div>
+
+                <div class="custom-word-box">
+                    <label class="field-label" for="inputOnlineCustomWord" style="color:#92400e;">✏️ Eigen woord invoeren (optioneel)</label>
+                    <input type="text" id="inputOnlineCustomWord" class="text-input" placeholder="Bijv. Sinterklaas (leeg = willekeurig woord)" maxlength="40">
+                </div>
+
+                <span class="field-label">2. Tekentijd per ronde</span>
+                <div class="time-pills" id="onlineTimePills">
+                    <button type="button" class="time-pill active" data-sec="45">⚡ 45s</button>
+                    <button type="button" class="time-pill" data-sec="60">⏱️ 60s</button>
+                    <button type="button" class="time-pill" data-sec="90">🎨 90s</button>
+                    <button type="button" class="time-pill" data-sec="120">🐢 120s</button>
+                </div>
+
+                <button type="button" class="btn btn-success" id="btnHostStartOnlineGame" disabled>
+                    Wachten op 2e speler... (min. 2)
+                </button>
+            </div>
+
+            <!-- Wachtbericht voor deelnemers -->
+            <div id="guestWaitingPanel" class="panel-box hidden" style="text-align:center;">
+                <p style="font-weight:800; color:var(--primary); font-size:0.98rem;">
+                    🎉 Je zit in de kamer! Wachten tot de organisator het spel start...
+                </p>
+                <p id="guestCategoryPreview" style="font-size:0.85rem; color:var(--text-muted); margin-top:4px; font-weight:700;">
+                    Gekozen categorie: 🎲 Alles gemixt
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. LOKAAL PASS & PLAY INSTELLINGEN -->
+        <section id="viewLocalSetup" class="hidden">
+            <h2>1 Telefoon (Pass & Play)</h2>
+            <p class="subtitle">Kies het aantal spelers (<strong>2 t/m 30</strong>), de categorie of typ een eigen woord.</p>
+
+            <div class="panel-box">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+                    <span class="field-label" style="margin-bottom:0;">Aantal spelers (2 - 30)</span>
+                    <div class="stepper-controls">
+                        <button type="button" class="stepper-btn" id="btnMinusPlayer">−</button>
+                        <span class="count-badge-num" id="playerCountLabel">4</span>
+                        <button type="button" class="stepper-btn" id="btnPlusPlayer">+</button>
+                    </div>
+                </div>
+
+                <div class="preset-pills" id="presetCountPills">
+                    <button type="button" class="preset-pill" data-count="2">2</button>
+                    <button type="button" class="preset-pill" data-count="4">4</button>
+                    <button type="button" class="preset-pill" data-count="9">9</button>
+                    <button type="button" class="preset-pill" data-count="15">15</button>
+                    <button type="button" class="preset-pill" data-count="25">25</button>
+                    <button type="button" class="preset-pill" data-count="30">30</button>
+                </div>
+
+                <span class="field-label">Kies een categorie</span>
+                <div class="category-grid" id="localCategoryPills"></div>
+
+                <div class="custom-word-box">
+                    <label class="field-label" for="inputLocalCustomWord" style="color:#92400e;">✏️ Eigen woord invoeren (optioneel)</label>
+                    <input type="text" id="inputLocalCustomWord" class="text-input" placeholder="Bijv. Sinterklaas (leeg = willekeurig woord)" maxlength="40">
+                </div>
+
+                <span class="field-label">Tekentijd per beurt</span>
+                <div class="time-pills" id="localTimePills">
+                    <button type="button" class="time-pill active" data-sec="45">⚡ 45s</button>
+                    <button type="button" class="time-pill" data-sec="60">⏱️ 60s</button>
+                    <button type="button" class="time-pill" data-sec="90">🎨 90s</button>
+                    <button type="button" class="time-pill" data-sec="120">🐢 120s</button>
+                </div>
+            </div>
+
+            <div class="players-collapse-bar" id="btnToggleLocalPlayersList">
+                <span id="localPlayersCollapseTitle">👥 Spelersnamen aanpassen (4 spelers)</span>
+                <span id="localPlayersCollapseArrow">▲ Inklappen</span>
+            </div>
+            <div class="players-list" id="localPlayerNameInputs"></div>
+
+            <button type="button" class="btn btn-success" id="btnStartLocalGame">START LOKAAL SPEL 🚀</button>
+        </section>
+
+        <!-- 4. TUSSENSCHERM (PASS & PLAY) -->
+        <section id="viewPass" class="hidden">
+            <div class="pass-screen-body">
+                <div class="pass-icon-circle">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                        <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                    </svg>
+                </div>
+
+                <span class="pass-step-tag" id="passBadgeText">Beurt 1 van 4</span>
+                <h2 id="passHeadline">Geef de telefoon door!</h2>
+
+                <div class="privacy-banner" id="passSubMessage">
+                    🙈 Niet spieken! Geef de telefoon aan de volgende speler.
+                </div>
+
+                <button type="button" class="btn btn-secondary" id="btnConfirmPass">
+                    Ik ben klaar om te tekenen! 🎨
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. TEKENSCHERM -->
+        <section id="viewDraw" class="hidden">
+            <div class="draw-top-bar">
+                <div class="prompt-container">
+                    <div class="prompt-meta-row">
+                        <span class="prompt-sub" id="activeDrawerTitle">Teken dit woord:</span>
+                        <span class="cat-badge-mini" id="activeCategoryBadge">🌿 Natuur</span>
+                    </div>
+                    <div class="prompt-word-row">
+                        <span class="prompt-word" id="secretPromptDisplay">Een vliegende olifant</span>
+                        <button type="button" class="eye-toggle-btn" id="btnToggleWordEye" title="Verberg of toon woord">
+                            <svg id="eyeIconSvg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="clock-badge" id="clockDisplay">45s</div>
+                <button type="button" class="btn btn-success btn-compact" id="btnDoneDrawing">Klaar met tekenen! ✅</button>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="clockProgressBar"></div>
+            </div>
+
+            <div class="canvas-box">
+                <canvas id="drawCanvas"></canvas>
+
+                <!-- Wacht-overlay nadat speler in online modus klaar is -->
+                <div id="onlineDrawWaitingOverlay" class="waiting-overlay hidden">
+                    <div style="font-size:2.6rem; margin-bottom:8px;">🎨✅</div>
+                    <h2 style="color:var(--primary);">Tekening ingestuurd!</h2>
+                    <p class="subtitle" id="onlineDrawProgressText" style="margin-bottom:10px;">
+                        Wachten op de andere deelnemers...
+                    </p>
+                    <button type="button" class="btn btn-secondary btn-compact hidden" id="btnHostForceVote">
+                        Sluit tekenronde & ga naar stemmen ➡️
+                    </button>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <!-- 18 Vrolijke Kleuren + 1 Vrije Regenboog Kleurkiezer -->
+                <div class="colors-grid" id="colorSwatches"></div>
+
+                <div class="tools-bottom-row">
+                    <!-- 4 Penseeldiktes -->
+                    <div class="sizes-group">
+                        <button type="button" class="brush-btn" data-size="4" title="Dun penseel">
+                            <span class="dot-preview" style="width:5px; height:5px;"></span>
+                        </button>
+                        <button type="button" class="brush-btn active" data-size="9" title="Normaal penseel">
+                            <span class="dot-preview" style="width:10px; height:10px;"></span>
+                        </button>
+                        <button type="button" class="brush-btn" data-size="16" title="Dik penseel">
+                            <span class="dot-preview" style="width:15px; height:15px;"></span>
+                        </button>
+                        <button type="button" class="brush-btn" data-size="28" title="Extra dik penseel">
+                            <span class="dot-preview" style="width:21px; height:21px;"></span>
+                        </button>
+                    </div>
+
+                    <!-- Vulemmertje, Gum, Undo & Wis-knop -->
+                    <div class="action-chips-group">
+                        <button type="button" class="action-chip" id="btnToolBucket" title="Vulemmertje: tik op een vlak om in te kleuren">
+                            🪣 Emmer
+                        </button>
+                        <button type="button" class="action-chip" id="btnToolEraser">
+                            🧽 Gum
+                        </button>
+                        <button type="button" class="action-chip" id="btnUndoStroke" disabled>
+                            ↩️ Undo
+                        </button>
+                        <button type="button" class="action-chip danger-chip" id="btnClearCanvas">
+                            🗑️ Wissen
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. OVERZICHTS- & 100% ANONIEME TOP-3 STEMGALERIJ (15 PT, 10 PT, 5 PT) -->
+        <section id="viewVote" class="hidden">
+            <div class="voter-header">
+                <div>
+                    <span style="font-size:0.72rem; font-weight:800; color:var(--primary); text-transform:uppercase;">Kies jouw Top 3</span>
+                    <div style="font-size:1.05rem; font-weight:900;" id="voterTitleText">Anonieme Stemronde</div>
+                    <span class="anon-badge">🎭 100% Anoniem — zonder namen</span>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+                    <span class="status-pill" id="onlineVoteCounterBadge" style="background:#ffffff; color:var(--primary);">
+                        Top 3 verdelen
+                    </span>
+                    <div class="top3-status-pills" id="top3ProgressPills">
+                        <span class="pt-slot-pill" id="pillSlot15">🥇 15 pt: nog kiezen</span>
+                        <span class="pt-slot-pill" id="pillSlot10">🥈 10 pt: nog kiezen</span>
+                        <span class="pt-slot-pill" id="pillSlot5">🥉 5 pt: nog kiezen</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="subtitle" id="voteRuleDesc" style="margin-bottom:8px;">
+                Kies alleen de <strong>beste 3 tekeningen</strong> door te drukken op <strong>15 pt</strong>, <strong>10 pt</strong> of <strong>5 pt</strong>!
+            </p>
+
+            <div id="voteErrorMsg" class="toast-msg hidden"></div>
+
+            <!-- Overzichtelijk raster waarin alle tekeningen verkleind zichtbaar zijn -->
+            <div id="voteGalleryContainer" class="overview-gallery-grid"></div>
+
+            <button type="button" class="btn btn-success" id="btnConfirmVotes">Top 3 Stemmen Afronden ✅</button>
+            <button type="button" class="btn btn-secondary hidden" id="btnHostForceFinale">
+                Sluit stemmen & onthul Erepodium 🏆
+            </button>
+        </section>
+
+        <!-- 7. EREPODIUM & ONTHULLING VAN NAMEN -->
+        <section id="viewFinale" class="hidden">
+            <div class="title-row">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="#fbbf24" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                    <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                    <path d="M4 22h16"></path>
+                    <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                    <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                    <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                </svg>
+                <h1>Erepodium!</h1>
+            </div>
+            <p class="subtitle" style="margin-bottom:6px;">
+                Het tekenwoord was: <strong style="color:var(--primary);" id="finalePromptWord">Sinterklaas</strong>
+            </p>
+
+            <div class="podium-wrap" id="podiumDisplay"></div>
+
+            <div style="font-size:0.82rem; font-weight:800; color:#475569; margin-bottom:6px;">
+                Volledige ranglijst & onthulling (tik op een tekening om te vergroten):
+            </div>
+            <div class="final-grid" id="finaleGalleryGrid"></div>
+
+            <button type="button" class="btn btn-secondary" id="btnNextRound">🔄 Nieuwe Ronde Spelen</button>
+            <p id="guestFinaleWaitNote" class="subtitle hidden" style="margin-top:8px; margin-bottom:0;">
+                Wachten tot de organisator een nieuwe ronde start...
+            </p>
+        </section>
+
+    </div>
+
+    <script>
+    (function () {
+        "use strict";
+
+        /* =========================================================================
+         * STAP 1: FIREBASE REALTIME DATABASE INSTELLEN (VOOR 30 LOSSE TELEFOONS)
+         * -------------------------------------------------------------------------
+         * Wil je dat tot 30 deelnemers op hun eigen mobiel via de QR-code kunnen
+         * meedoen zonder wachtwoord?
+         * 1. Maak op https://console.firebase.google.com een gratis project aan.
+         * 2. Kies in het menu: Build -> Realtime Database -> Database maken
+         *    (kies "Starten in testmodus").
+         * 3. Kopieer jouw databaseURL (bijv. "https://mijn-spel-default-rtdb.europe-west1.firebasedatabase.app")
+         *    en plak die hieronder bij databaseURL!
+         *
+         * Laat je databaseURL leeg ("")? Geen probleem! Dan werkt het spel direct
+         * in de Lokale Demo-modus (tabbladen op 1 apparaat) én in Pass & Play.
+         * ========================================================================= */
+        const FIREBASE_CONFIG = {
+            apiKey: "",
+            authDomain: "",
+            databaseURL: "",
+            projectId: "",
+            storageBucket: "",
+            messagingSenderId: "",
+            appId: ""
+        };
+
+        // --- ZELFSTANDIGE PURE-JS QR-CODE GENERATOR (WERKT 100% OFFLINE OP CANVAS) ---
+        // Implementeert een volwaardige QR Code Model 2 (Byte-modus, ECC Level L, Versies 1 t/m 6)
+        // zodat iedere URL direct als een haarscherpe, echt scanbare QR-code verschijnt.
+        const QRGenerator = (function () {
+            const EXP = new Uint8Array(512);
+            const LOG = new Uint8Array(256);
+            let x = 1;
+            for (let i = 0; i < 255; i++) {
+                EXP[i] = x;
+                LOG[x] = i;
+                x <<= 1;
+                if (x & 0x100) x ^= 0x11d;
+            }
+            for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+            function gfMul(a, b) {
+                if (a === 0 || b === 0) return 0;
+                return EXP[LOG[a] + LOG[b]];
+            }
+
+            function getGeneratorPoly(ecLen) {
+                let poly = [1];
+                for (let i = 0; i < ecLen; i++) {
+                    const next = new Array(poly.length + 1).fill(0);
+                    const factor = EXP[i];
+                    for (let j = 0; j < poly.length; j++) {
+                        next[j] ^= poly[j];
+                        next[j + 1] ^= gfMul(poly[j], factor);
+                    }
+                    poly = next;
+                }
+                return poly;
+            }
+
+            function computeReedSolomon(dataBytes, ecLen) {
+                const gen = getGeneratorPoly(ecLen);
+                const msg = new Array(dataBytes.length + ecLen).fill(0);
+                for (let i = 0; i < dataBytes.length; i++) msg[i] = dataBytes[i];
+                for (let i = 0; i < dataBytes.length; i++) {
+                    const coef = msg[i];
+                    if (coef !== 0) {
+                        for (let j = 0; j < gen.length; j++) {
+                            msg[i + j] ^= gfMul(gen[j], coef);
+                        }
+                    }
+                }
+                return msg.slice(dataBytes.length);
+            }
+
+            // Versie-specificaties voor Error Correction Level L (capaciteit in bytes)
+            const VERSIONS = [
+                null,
+                { size: 21, totalCodewords: 26, ecPerBlock: 7, blocks: 1, dataCap: 17, align: [] },
+                { size: 25, totalCodewords: 44, ecPerBlock: 10, blocks: 1, dataCap: 32, align: [6, 18] },
+                { size: 29, totalCodewords: 70, ecPerBlock: 15, blocks: 1, dataCap: 53, align: [6, 22] },
+                { size: 33, totalCodewords: 100, ecPerBlock: 20, blocks: 1, dataCap: 78, align: [6, 26] },
+                { size: 37, totalCodewords: 134, ecPerBlock: 26, blocks: 1, dataCap: 106, align: [6, 30] },
+                { size: 41, totalCodewords: 172, ecPerBlock: 18, blocks: 2, dataCap: 134, align: [6, 34] }
+            ];
+
+            // Format info bits voor ECC Level L (01) + Masker 0 (000) -> 111011111000100
+            const FORMAT_BITS_L_MASK0 = 0x77c4;
+
+            function buildMatrix(text) {
+                const utf8 = new TextEncoder().encode(text);
+                let verIdx = 1;
+                while (verIdx < VERSIONS.length && utf8.length > VERSIONS[verIdx].dataCap) {
+                    verIdx++;
+                }
+                if (verIdx >= VERSIONS.length) verIdx = VERSIONS.length - 1;
+                const ver = VERSIONS[verIdx];
+                const maxDataBytes = ver.totalCodewords - ver.ecPerBlock * ver.blocks;
+                const payload = utf8.slice(0, maxDataBytes - 2);
+
+                // Bitstream opbouwen (Mode 0100 = Byte, 8-bit lengte)
+                const bits = [];
+                const pushBits = (val, len) => {
+                    for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+                };
+                pushBits(0b0100, 4);
+                pushBits(payload.length, 8);
+                for (let b of payload) pushBits(b, 8);
+                pushBits(0, Math.min(4, maxDataBytes * 8 - bits.length));
+                while (bits.length % 8 !== 0) bits.push(0);
+
+                const dataCodewords = [];
+                for (let i = 0; i < bits.length; i += 8) {
+                    let byte = 0;
+                    for (let j = 0; j < 8; j++) byte = (byte << 1) | bits[i + j];
+                    dataCodewords.push(byte);
+                }
+                const padBytes = [0xec, 0x11];
+                let padIdx = 0;
+                while (dataCodewords.length < maxDataBytes) {
+                    dataCodewords.push(padBytes[padIdx % 2]);
+                    padIdx++;
+                }
+
+                // Blokken splitsen en Reed-Solomon ECC berekenen
+                const finalCodewords = [];
+                if (ver.blocks === 1) {
+                    const ec = computeReedSolomon(dataCodewords, ver.ecPerBlock);
+                    finalCodewords.push(...dataCodewords, ...ec);
+                } else {
+                    const half = Math.floor(dataCodewords.length / 2);
+                    const b1 = dataCodewords.slice(0, half);
+                    const b2 = dataCodewords.slice(half);
+                    const ec1 = computeReedSolomon(b1, ver.ecPerBlock);
+                    const ec2 = computeReedSolomon(b2, ver.ecPerBlock);
+                    const maxLen = Math.max(b1.length, b2.length);
+                    for (let i = 0; i < maxLen; i++) {
+                        if (i < b1.length) finalCodewords.push(b1[i]);
+                        if (i < b2.length) finalCodewords.push(b2[i]);
+                    }
+                    for (let i = 0; i < ver.ecPerBlock; i++) {
+                        finalCodewords.push(ec1[i], ec2[i]);
+                    }
+                }
+
+                const N = ver.size;
+                const grid = Array.from({ length: N }, () => new Int8Array(N).fill(-1));
+                const reserved = Array.from({ length: N }, () => new Uint8Array(N));
+
+                const setFunc = (r, c, val) => {
+                    if (r >= 0 && r < N && c >= 0 && c < N) {
+                        grid[r][c] = val ? 1 : 0;
+                        reserved[r][c] = 1;
+                    }
+                };
+
+                // Zoekpatronen (Finder patterns)
+                const placeFinder = (row, col) => {
+                    for (let r = -1; r <= 7; r++) {
+                        for (let c = -1; c <= 7; c++) {
+                            const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+                            const inInner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+                            const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+                            setFunc(row + r, col + c, inOuter && (onBorder || inInner));
+                        }
+                    }
+                };
+                placeFinder(0, 0);
+                placeFinder(0, N - 7);
+                placeFinder(N - 7, 0);
+
+                // Alignment pattern (indien versie >= 2)
+                if (ver.align.length > 0) {
+                    const ac = ver.align[1];
+                    for (let r = -2; r <= 2; r++) {
+                        for (let c = -2; c <= 2; c++) {
+                            const dark = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
+                            setFunc(ac + r, ac + c, dark);
+                        }
+                    }
+                }
+
+                // Timing patterns
+                for (let i = 8; i < N - 8; i++) {
+                    setFunc(6, i, i % 2 === 0);
+                    setFunc(i, 6, i % 2 === 0);
+                }
+
+                // Donkere module & Format-informatie reserveren
+                setFunc(N - 8, 8, 1);
+                for (let i = 0; i < 9; i++) {
+                    if (i !== 6) {
+                        reserved[8][i] = 1;
+                        reserved[i][8] = 1;
+                    }
+                }
+                for (let i = 0; i < 8; i++) {
+                    reserved[8][N - 1 - i] = 1;
+                    if (i < 7) reserved[N - 1 - i][8] = 1;
+                }
+
+                // Data-bits in zigzag-patroon plaatsen met Masker 0 ((r + c) % 2 === 0)
+                let bitPtr = 0;
+                const totalBits = finalCodewords.length * 8;
+                let dirUp = true;
+
+                for (let col = N - 1; col > 0; col -= 2) {
+                    if (col === 6) col--;
+                    for (let step = 0; step < N; step++) {
+                        const r = dirUp ? N - 1 - step : step;
+                        for (let dx = 0; dx < 2; dx++) {
+                            const c = col - dx;
+                            if (!reserved[r][c]) {
+                                let bit = 0;
+                                if (bitPtr < totalBits) {
+                                    const byteVal = finalCodewords[bitPtr >> 3];
+                                    bit = (byteVal >>> (7 - (bitPtr & 7))) & 1;
+                                    bitPtr++;
+                                }
+                                if ((r + c) % 2 === 0) bit ^= 1;
+                                grid[r][c] = bit;
+                            }
+                        }
+                    }
+                    dirUp = !dirUp;
+                }
+
+                // Format-informatie invullen (Level L, Mask 0)
+                for (let i = 0; i < 15; i++) {
+                    const bit = (FORMAT_BITS_L_MASK0 >>> i) & 1;
+                    // Horizontaal links & rechts
+                    if (i < 6) grid[8][i] = bit;
+                    else if (i < 8) grid[8][i + 1] = bit;
+                    else grid[8][N - 15 + i] = bit;
+
+                    // Verticaal onder & boven
+                    if (i < 7) grid[N - 1 - i][8] = bit;
+                    else if (i < 9) grid[15 - i][8] = bit;
+                    else grid[14 - i][8] = bit;
+                }
+
+                return grid;
+            }
+
+            function renderToCanvas(canvas, text) {
+                const matrix = buildMatrix(text);
+                const size = matrix.length;
+                const quietZone = 3;
+                const totalModules = size + quietZone * 2;
+                const scale = 6;
+                canvas.width = totalModules * scale;
+                canvas.height = totalModules * scale;
+
+                const c2d = canvas.getContext("2d");
+                c2d.fillStyle = "#ffffff";
+                c2d.fillRect(0, 0, canvas.width, canvas.height);
+
+                c2d.fillStyle = "#1e293b";
+                for (let r = 0; r < size; r++) {
+                    for (let c = 0; c < size; c++) {
+                        if (matrix[r][c] === 1) {
+                            c2d.fillRect((c + quietZone) * scale, (r + quietZone) * scale, scale, scale);
+                        }
+                    }
+                }
+            }
+
+            return { renderToCanvas };
+        })();
+
+        // --- 7 THEMA-CATEGORIEËN + MIXED (MINIMAAL 20 WOORDEN PER CATEGORIE) ---
+        const CATEGORIEEN = {
+            gemixt: {
+                label: "🎲 Alles gemixt",
+                words: []
+            },
+            natuur: {
+                label: "🌿 Natuur",
+                words: [
+                    "Eekhoorn met een eikel", "Zonnebloem", "Kameleon op een tak", "Paddenstoel in het bos",
+                    "Walvis die water spuit", "Vlinder op een bloem", "Cactus in de woestijn", "Egel",
+                    "Waterval", "Koraalrif met vissen", "IJsbeer op een ijsschots", "Vliegende adelaar",
+                    "Spinnenweb met dauwdruppels", "Kikker op een waterlelie", "Regenboog boven een berg",
+                    "Bijenkorf", "Flamingo", "Schildpad", "Vuurvliegjes in het donker", "Herfstboom"
+                ]
+            },
+            geschiedenis: {
+                label: "🏛️ Geschiedenis",
+                words: [
+                    "Ridder in harnas", "Piratenschip", "Egyptische piramide", "Romeins Colosseum",
+                    "Holbewoner bij een kampvuur", "Kasteel met ophaalbrug", "Vikingschip", "Schatkist vol goud",
+                    "Dinosaurus (T-Rex)", "Griekse tempel", "Farao met gouden masker", "Middeleeuwse katapult",
+                    "Oude stoomtrein", "Ridder die tegen een draak vecht", "Kroon van een koning",
+                    "Hunebed", "Zeilschip van ontdekkingsreizigers", "Oude windmolen", "Trojaans paard", "Zandloper"
+                ]
+            },
+            techniek: {
+                label: "⚙️ Techniek",
+                words: [
+                    "Robot die danst", "Raket naar de maan", "Tandwielen in een klok", "Drone met camera",
+                    "Onderzeeër", "Zonnepaneel op een dak", "3D-printer", "Elektrische raceauto",
+                    "Satelliet in de ruimte", "Hijskraan op een bouwplaats", "Microscoop", "Telescoop",
+                    "Vliegende helikopter", "Batterij en gloeilamp", "Windturbine", "Laptop en koptelefoon",
+                    "Magneet met spijkers", "Ruimtestation", "Achtbaan", "Slimme robotstofzuiger"
+                ]
+            },
+            koken: {
+                label: "🍳 Koken",
+                words: [
+                    "Pannenkoeken bakken", "Verjaardagstaart met kaarsjes", "Pizza uit de oven", "Spaghetti met gehaktballen",
+                    "Hamburger met frietjes", "IJsje met drie bolletjes", "Kok met een hoge koksmuts", "Sushi-rolletjes",
+                    "Kopje warme chocolademelk", "Fruitsalade", "Koekjes bakken", "Soeppan die pruttelt",
+                    "Tosti met gesmolten kaas", "Cupcake met spikkels", "Watermeloen in stukjes", "Blender met smoothie",
+                    "Croissant en stokbrood", "Popcorn in een bak", "Wafel met slagroom", "Spiegelei in een koekenpan"
+                ]
+            },
+            aardrijkskunde: {
+                label: "🌍 Aardrijkskunde",
+                words: [
+                    "Uitbarstende vulkaan", "Wereldbol (Globe)", "Eiland met palmbomen", "Iglo op de Noordpool",
+                    "Grote bergketen met sneeuw", "Kompas", "Woestijn met kamelen", "Grote hangbrug over een rivier",
+                    "Vuurtoren aan de kust", "Gletsjer", "Oerwoud / Regenwoud", "Wereldkaart met vliegtuig",
+                    "Tornado / Wervelstorm", "Kloof (Grand Canyon)", "Haven met containerschip", "Rijstvelden op een heuvel",
+                    "Rivierdelta vanuit de lucht", "Noorderlicht", "Kustlijn met kliffen", "Oase in de woestijn"
+                ]
+            },
+            sport: {
+                label: "⚽ Sport",
+                words: [
+                    "Voetballer die een omhaal maakt", "Turnster op de evenwichtsbalk", "Formule 1 raceauto",
+                    "IJshockeykeeper voor het doel", "Surfer op een hoge golf", "Tennisracket en tennisbal",
+                    "Wielrenner die een berg opfietst", "Skischansspringer in de lucht", "Bokshandschoenen in de ring",
+                    "Zwembad met hoge duikplank", "Basketballer die dunkt", "Boogschutter met pijl en boog",
+                    "Skateboarder op een ramp", "Schaatser op natuurijs", "Honkbalspeler met knuppel",
+                    "Volleybalwedstrijd op het strand", "Klimmuur met klimmer", "Golfbal bij de hole",
+                    "Karateka die een plank doorslaat", "Gouden beker op het podium"
+                ]
+            },
+            filmgames: {
+                label: "🎬 Film & Games",
+                words: [
+                    "Superheld met wapperende cape", "Ruimteschip met laserzwaard", "Pixel-held die gouden munten pakt",
+                    "Vuurspuwende draak en ridder", "Tovenaar met lichtgevende toverstaf", "Piratenschip in een storm",
+                    "Kart-raceauto met bananenschil", "Robot in een futuristische stad", "Spookhuis met een zaklamp",
+                    "Schatkist vol diamanten", "Gamecontroller met koptelefoon", "Filmcamera op een filmset",
+                    "Ninja op een dak bij volle maan", "Eenhoorn op een regenboog", "Alien in een vliegende schotel",
+                    "Zeemeermin onder water", "Minecraft-achtige blokkenwereld", "Tijdreis-machine",
+                    "Monster onder het bed", "Kasteel in de wolken"
+                ]
+            }
+        };
+
+        CATEGORIEEN.gemixt.words = [
+            ...CATEGORIEEN.natuur.words,
+            ...CATEGORIEEN.geschiedenis.words,
+            ...CATEGORIEEN.techniek.words,
+            ...CATEGORIEEN.koken.words,
+            ...CATEGORIEEN.aardrijkskunde.words,
+            ...CATEGORIEEN.sport.words,
+            ...CATEGORIEEN.filmgames.words
+        ];
+
+        // --- 18 VROLIJKE KLEUREN + REGENBOOGKIEZER ---
+        const PALET_KLEUREN = [
+            { name: "Zwart", hex: "#1e293b" },
+            { name: "Grijs", hex: "#64748b" },
+            { name: "Wit", hex: "#ffffff" },
+            { name: "Bruin", hex: "#78350f" },
+            { name: "Perzik", hex: "#fdba74" },
+            { name: "Rood", hex: "#ef4444" },
+            { name: "Donkerrood", hex: "#991b1b" },
+            { name: "Roze", hex: "#ec4899" },
+            { name: "Oranje", hex: "#f97316" },
+            { name: "Geel", hex: "#facc15" },
+            { name: "Goudgeel", hex: "#eab308" },
+            { name: "Lichtgroen", hex: "#4ade80" },
+            { name: "Donkergroen", hex: "#15803d" },
+            { name: "Turquoise", hex: "#06b6d4" },
+            { name: "Lichtblauw", hex: "#38bdf8" },
+            { name: "Donkerblauw", hex: "#1d4ed8" },
+            { name: "Paars", hex: "#7e22ce" },
+            { name: "Lila", hex: "#c084fc" }
+        ];
+
+        const BADGE_KLEUREN = [
+            "#4f46e5", "#ec4899", "#f59e0b", "#10b981", "#3b82f6",
+            "#8b5cf6", "#ef4444", "#06b6d4", "#f97316", "#14b8a6"
+        ];
+
+        // --- FIREBASE REST API CONFIGURATION & STATUS ---
+        const cleanedDbUrl = (FIREBASE_CONFIG.databaseURL || "").trim().replace(/\/+$/, "");
+        const isFirebaseRestConfigured = cleanedDbUrl.startsWith("https://");
+        const myPlayerId = "p_" + Math.random().toString(36).slice(2, 11);
+
+        function updateConnectionStatusUI() {
+            const pill = document.getElementById("cloudStatusPill");
+            const textEl = document.getElementById("cloudStatusText");
+            const demoHint = document.getElementById("demoModeHintBox");
+            pill.classList.remove("cloud-ok", "local-demo");
+            if (isFirebaseRestConfigured) {
+                pill.classList.add("cloud-ok");
+                textEl.textContent = "🟢 Online Cloud Actief (30 spelers)";
+                if (demoHint) demoHint.classList.add("hidden");
+            } else {
+                pill.classList.add("local-demo");
+                textEl.textContent = "🟡 Lokale Demo-modus — vul databaseURL in voor losse telefoons";
+                if (demoHint) demoHint.classList.remove("hidden");
+            }
+        }
+
+        // --- GLOBALE SPEL STATE ---
+        let gameMode = "none"; // "online" | "local"
+        let selectedCategory = "gemixt";
+        let myOnlineName = "";
+        let onlineRoomCode = "";
+        let isOnlineHost = false;
+        let onlineRoundNumber = 0;
+        let hasSubmittedDrawing = false;
+        let hasSubmittedVote = false;
+        let onlineRoomData = null;
+        let onlinePlayersList = [];
+        let syncChannel = null;
+        let syncPollTimer = null;
+        let isPollingInFlight = false;
+
+        // Lokaal Pass & Play State
+        let localNumPlayers = 4;
+        let roundDurationSec = 45;
+        let savedLocalNames = [];
+        let isLocalNamesExpanded = true;
+        let localPlayers = [];
+        let usedWords = [];
+        let currentWord = "";
+        let isCustomWordActive = false;
+        let isWordMasked = false;
+        let localTurnIndex = 0;
+        let localPhase = "draw";
+
+        // Teken Canvas, Vulemmertje & Undo State
+        let canvasEl = null;
+        let ctx = null;
+        let isDrawing = false;
+        let activeColor = PALET_KLEUREN[0].hex;
+        let activeSize = 9;
+        let activeTool = "brush"; // "brush" | "bucket" | "eraser"
+        let undoHistory = [];
+        let clearConfirmTimeout = null;
+        let isClearArmed = false;
+        let countdownTimer = null;
+        let secondsRemaining = 45;
+
+        // Anonieme Top-3 Stem State (15 pt, 10 pt, 5 pt)
+        let top3Assignments = { 15: null, 10: null, 5: null };
+        let shuffledVotingGallery = [];
+
+        // --- SCHERM NAVIGATIE ---
+        const views = {
+            home: document.getElementById("viewHome"),
+            onlineLobby: document.getElementById("viewOnlineLobby"),
+            localSetup: document.getElementById("viewLocalSetup"),
+            pass: document.getElementById("viewPass"),
+            draw: document.getElementById("viewDraw"),
+            vote: document.getElementById("viewVote"),
+            finale: document.getElementById("viewFinale")
+        };
+
+        function switchView(name) {
+            Object.values(views).forEach(v => v.classList.add("hidden"));
+            views[name].classList.remove("hidden");
+            document.getElementById("btnLeaveGame").classList.toggle("hidden", name === "home");
+        }
+
+        function showHomeAlert(msg) {
+            const box = document.getElementById("homeAlertBox");
+            box.innerHTML = msg;
+            box.classList.remove("hidden");
+        }
+
+        function hideHomeAlert() {
+            document.getElementById("homeAlertBox").classList.add("hidden");
+        }
+
+        function cleanupRoomSync() {
+            if (syncChannel) {
+                try { syncChannel.close(); } catch (_) {}
+                syncChannel = null;
+            }
+            if (syncPollTimer) {
+                clearInterval(syncPollTimer);
+                syncPollTimer = null;
+            }
+            clearInterval(countdownTimer);
+            hideConfetti();
+        }
+
+        document.getElementById("btnLeaveGame").addEventListener("click", () => {
+            cleanupRoomSync();
+            gameMode = "none";
+            onlineRoomCode = "";
+            onlineRoomData = null;
+            onlinePlayersList = [];
+            hideHomeAlert();
+            switchView("home");
+        });
+
+        function buildShareUrlForRoom(code) {
+            const base = window.location.origin && window.location.origin !== "null"
+                ? window.location.origin + window.location.pathname
+                : window.location.href.split("?")[0];
+            return `${base}?room=${code}`;
+        }
+
+        function resolveRoundWord(catKey, customWordRaw, excludeList = []) {
+            const trimmedCustom = (customWordRaw || "").trim();
+            if (trimmedCustom.length > 0) {
+                isCustomWordActive = true;
+                return trimmedCustom;
+            }
+            isCustomWordActive = false;
+            const catObj = CATEGORIEEN[catKey] || CATEGORIEEN.gemixt;
+            let available = catObj.words.filter(w => !usedWords.includes(w) && !excludeList.includes(w));
+            if (available.length === 0) {
+                usedWords = [];
+                available = catObj.words.filter(w => !excludeList.includes(w));
+            }
+            const chosen = available[Math.floor(Math.random() * available.length)];
+            usedWords.push(chosen);
+            return chosen;
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // --- CATEGORIE-KNOPPEN ---
+        function renderCategoryPills(containerId, onSelect) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = "";
+            Object.entries(CATEGORIEEN).forEach(([key, info]) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "cat-pill" + (selectedCategory === key ? " active" : "");
+                btn.textContent = info.label;
+                btn.dataset.cat = key;
+                btn.addEventListener("click", () => {
+                    selectedCategory = key;
+                    document.querySelectorAll(`#${containerId} .cat-pill`).forEach(b => {
+                        b.classList.toggle("active", b.dataset.cat === key);
+                    });
+                    if (onSelect) onSelect(key);
+                });
+                container.appendChild(btn);
+            });
+        }
+
+        // --- FIREBASE REALTIME DATABASE REST & LOKALE FALLBACK ---
+        function storageKeyForRoom(code) {
+            return `tekenstrijd_rtdb_${code}`;
+        }
+
+        function readLocalRoom(code) {
+            try {
+                const raw = localStorage.getItem(storageKeyForRoom(code));
+                return raw ? JSON.parse(raw) : null;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function writeLocalRoom(code, stateObj) {
+            try {
+                localStorage.setItem(storageKeyForRoom(code), JSON.stringify(stateObj));
+            } catch (_) {}
+            if (syncChannel) {
+                try { syncChannel.postMessage({ type: "SYNC", code, state: stateObj }); } catch (_) {}
+            }
+        }
+
+        async function restGetRoom(code) {
+            if (!isFirebaseRestConfigured) {
+                return readLocalRoom(code);
+            }
+            try {
+                const resp = await fetch(`${cleanedDbUrl}/rooms/${code}.json`);
+                if (!resp.ok) return null;
+                return await resp.json();
+            } catch (_) {
+                return readLocalRoom(code);
+            }
+        }
+
+        async function restPutRoom(code, fullRoomObj) {
+            writeLocalRoom(code, fullRoomObj);
+            if (!isFirebaseRestConfigured) return;
+            try {
+                await fetch(`${cleanedDbUrl}/rooms/${code}.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(fullRoomObj)
+                });
+            } catch (_) {}
+        }
+
+        async function restPatchRoomMeta(code, patchObj) {
+            const local = readLocalRoom(code);
+            if (local) {
+                Object.assign(local, patchObj);
+                writeLocalRoom(code, local);
+                applyRoomSnapshot(local);
+            }
+            if (!isFirebaseRestConfigured) return;
+            try {
+                await fetch(`${cleanedDbUrl}/rooms/${code}.json`, {
+                    method: "PATCH",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(patchObj)
+                });
+            } catch (_) {}
+        }
+
+        async function restPutPlayer(code, pid, playerObj) {
+            const local = readLocalRoom(code);
+            if (local) {
+                local.players = local.players || {};
+                local.players[pid] = playerObj;
+                writeLocalRoom(code, local);
+                applyRoomSnapshot(local);
+            }
+            if (!isFirebaseRestConfigured) return;
+            try {
+                await fetch(`${cleanedDbUrl}/rooms/${code}/players/${pid}.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(playerObj)
+                });
+            } catch (_) {}
+        }
+
+        async function restPutDrawing(code, pid, drawingObj) {
+            const local = readLocalRoom(code);
+            if (local) {
+                local.drawings = local.drawings || {};
+                local.drawings[pid] = drawingObj;
+                writeLocalRoom(code, local);
+                applyRoomSnapshot(local);
+            }
+            if (!isFirebaseRestConfigured) return;
+            try {
+                await fetch(`${cleanedDbUrl}/rooms/${code}/drawings/${pid}.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(drawingObj)
+                });
+            } catch (_) {}
+        }
+
+        async function restPutVote(code, pid, voteObj) {
+            const local = readLocalRoom(code);
+            if (local) {
+                local.votes = local.votes || {};
+                local.votes[pid] = voteObj;
+                writeLocalRoom(code, local);
+                applyRoomSnapshot(local);
+            }
+            if (!isFirebaseRestConfigured) return;
+            try {
+                await fetch(`${cleanedDbUrl}/rooms/${code}/votes/${pid}.json`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(voteObj)
+                });
+            } catch (_) {}
+        }
+
+        function startRoomPolling(code) {
+            cleanupRoomSync();
+
+            try {
+                if ("BroadcastChannel" in window) {
+                    syncChannel = new BroadcastChannel(`tekenstrijd_ch_${code}`);
+                    syncChannel.onmessage = (ev) => {
+                        if (ev.data && ev.data.code === code && ev.data.state) {
+                            applyRoomSnapshot(ev.data.state);
+                        }
+                    };
+                }
+            } catch (_) {}
+
+            const pollOnce = async () => {
+                if (isPollingInFlight || gameMode !== "online" || onlineRoomCode !== code) return;
+                isPollingInFlight = true;
+                try {
+                    const latest = await restGetRoom(code);
+                    if (latest) applyRoomSnapshot(latest);
+                } finally {
+                    isPollingInFlight = false;
+                }
+            };
+
+            pollOnce();
+            syncPollTimer = setInterval(pollOnce, isFirebaseRestConfigured ? 1500 : 600);
+        }
+
+        function applyRoomSnapshot(state) {
+            if (!state || gameMode !== "online") return;
+            onlineRoomData = state;
+            isOnlineHost = state.hostId === myPlayerId;
+            if (state.category) selectedCategory = state.category;
+            onlinePlayersList = Object.values(state.players || {})
+                .sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0))
+                .slice(0, 30);
+            syncOnlineGameState();
+        }
+
+        // --- 1. NIEUWE ONLINE KAMER MAKEN (HOST + QR-CODE) ---
+        document.getElementById("btnCreateOnlineRoom").addEventListener("click", async () => {
+            hideHomeAlert();
+            const rawName = document.getElementById("inputPlayerName").value.trim();
+            if (!rawName) {
+                showHomeAlert("Vul eerst hierboven jouw naam in! ✏️");
+                document.getElementById("inputPlayerName").focus();
+                return;
+            }
+
+            const code = String(Math.floor(1000 + Math.random() * 9000));
+            myOnlineName = rawName;
+            onlineRoomCode = code;
+            isOnlineHost = true;
+            gameMode = "online";
+            roundDurationSec = 45;
+            selectedCategory = "gemixt";
+            document.getElementById("inputOnlineCustomWord").value = "";
+
+            const initialRoom = {
+                code,
+                hostId: myPlayerId,
+                status: "lobby",
+                round: 0,
+                category: "gemixt",
+                isCustomWord: false,
+                word: "",
+                durationSec: 45,
+                drawEndAt: 0,
+                createdAt: Date.now(),
+                players: {
+                    [myPlayerId]: {
+                        id: myPlayerId,
+                        name: myOnlineName,
+                        badgeColor: BADGE_KLEUREN[0],
+                        joinedAt: Date.now()
+                    }
+                },
+                drawings: {},
+                votes: {}
+            };
+
+            await restPutRoom(code, initialRoom);
+            startRoomPolling(code);
+        });
+
+        // --- 2. DEELNEMEN VIA KAMERCODE OF DIRECTE QR-LINK ---
+        async function joinOnlineRoomFlow(rawName, rawCode, triggerBtn) {
+            hideHomeAlert();
+            if (!rawName) {
+                showHomeAlert("Vul eerst jouw naam in om mee te doen! ✏️");
+                return;
+            }
+            if (rawCode.length !== 4) {
+                showHomeAlert("Vul een kamercode van precies 4 cijfers in (bijv. 4829).");
+                return;
+            }
+
+            const origText = triggerBtn.textContent;
+            triggerBtn.disabled = true;
+            triggerBtn.textContent = "Verbinden...";
+
+            const existing = await restGetRoom(rawCode);
+
+            triggerBtn.disabled = false;
+            triggerBtn.textContent = origText;
+
+            if (!existing) {
+                if (!isFirebaseRestConfigured) {
+                    showHomeAlert(`Kamercode <strong>${rawCode}</strong> is niet gevonden omdat <code>FIREBASE_CONFIG.databaseURL</code> nog leeg is.<br><br>Vul jouw gratis Firebase <code>databaseURL</code> in bovenaan <code>index.html</code> (en zet hem op Netlify Drop) zodat losse telefoons kunnen verbinden!`);
+                } else {
+                    showHomeAlert(`Kamer <strong>#${rawCode}</strong> bestaat niet of is al gesloten. Vraag de organisator om de juiste code!`);
+                }
+                return;
+            }
+
+            const existingPlayers = Object.keys(existing.players || {});
+            if (existingPlayers.length >= 30 && !existing.players[myPlayerId]) {
+                showHomeAlert("Deze kamer zit helaas vol (maximaal 30 deelnemers).");
+                return;
+            }
+
+            myOnlineName = rawName;
+            onlineRoomCode = rawCode;
+            isOnlineHost = existing.hostId === myPlayerId;
+            gameMode = "online";
+
+            const colorPick = BADGE_KLEUREN[existingPlayers.length % BADGE_KLEUREN.length];
+            const playerObj = {
+                id: myPlayerId,
+                name: myOnlineName,
+                badgeColor: colorPick,
+                joinedAt: Date.now()
+            };
+
+            await restPutPlayer(rawCode, myPlayerId, playerObj);
+            startRoomPolling(rawCode);
+        }
+
+        document.getElementById("btnJoinOnlineRoom").addEventListener("click", () => {
+            const rawName = document.getElementById("inputPlayerName").value.trim();
+            const rawCode = document.getElementById("inputRoomCode").value.replace(/\D/g, "").trim();
+            joinOnlineRoomFlow(rawName, rawCode, document.getElementById("btnJoinOnlineRoom"));
+        });
+
+        document.getElementById("btnQrDirectJoinSubmit").addEventListener("click", () => {
+            const rawName = document.getElementById("inputQrPlayerName").value.trim();
+            const rawCode = document.getElementById("btnQrDirectJoinSubmit").dataset.roomCode || "";
+            if (!rawName) {
+                document.getElementById("inputQrPlayerName").focus();
+                showHomeAlert("Typ eerst jouw voornaam in het vak hieronder! ✏️");
+                return;
+            }
+            joinOnlineRoomFlow(rawName, rawCode, document.getElementById("btnQrDirectJoinSubmit"));
+        });
+
+        document.getElementById("btnCancelQrBanner").addEventListener("click", () => {
+            document.getElementById("qrDirectJoinBanner").classList.add("hidden");
+            document.getElementById("standardHomeOptions").classList.remove("hidden");
+            hideHomeAlert();
+        });
+
+        // --- ONLINE SPEL-SYNCHRONISATIE ---
+        function syncOnlineGameState() {
+            if (!onlineRoomData || gameMode !== "online") return;
+
+            const status = onlineRoomData.status;
+            const round = onlineRoomData.round || 0;
+
+            if (status === "lobby") {
+                renderOnlineLobbyUI();
+                switchView("onlineLobby");
+                return;
+            }
+
+            if (status === "drawing") {
+                if (onlineRoundNumber !== round || views.draw.classList.contains("hidden")) {
+                    onlineRoundNumber = round;
+                    hasSubmittedDrawing = false;
+                    hasSubmittedVote = false;
+                    currentWord = onlineRoomData.word;
+                    isCustomWordActive = Boolean(onlineRoomData.isCustomWord);
+                    selectedCategory = onlineRoomData.category || "gemixt";
+                    roundDurationSec = onlineRoomData.durationSec || 45;
+                    beginOnlineDrawingPhase(onlineRoomData.drawEndAt);
+                }
+
+                const drawingsMap = onlineRoomData.drawings || {};
+                const submittedCount = onlinePlayersList.filter(p => drawingsMap[p.id] && drawingsMap[p.id].round === round).length;
+                const totalCount = onlinePlayersList.length;
+                document.getElementById("onlineDrawProgressText").textContent =
+                    `${submittedCount} van de ${totalCount} deelnemers hebben hun tekening ingeleverd...`;
+
+                if (isOnlineHost && totalCount >= 2 && submittedCount >= totalCount) {
+                    restPatchRoomMeta(onlineRoomCode, { status: "voting" });
+                }
+                return;
+            }
+
+            if (status === "voting") {
+                clearInterval(countdownTimer);
+                if (views.vote.classList.contains("hidden")) {
+                    hasSubmittedVote = false;
+                    beginOnlineVotingPhase();
+                }
+
+                const votesMap = onlineRoomData.votes || {};
+                const votedCount = onlinePlayersList.filter(p => votesMap[p.id] && votesMap[p.id].round === round).length;
+                const totalCount = onlinePlayersList.length;
+                document.getElementById("onlineVoteCounterBadge").textContent =
+                    `Gestemd: ${votedCount}/${totalCount}`;
+
+                if (isOnlineHost) {
+                    const forceBtn = document.getElementById("btnHostForceFinale");
+                    forceBtn.classList.remove("hidden");
+                    if (totalCount >= 2 && votedCount >= totalCount) {
+                        restPatchRoomMeta(onlineRoomCode, { status: "finale" });
+                    }
+                }
+                return;
+            }
+
+            if (status === "finale") {
+                clearInterval(countdownTimer);
+                if (views.finale.classList.contains("hidden")) {
+                    renderOnlineFinaleScreen();
+                }
+            }
+        }
+
+        function renderOnlineLobbyUI() {
+            document.getElementById("lobbyRoomCodeDisplay").textContent = onlineRoomCode;
+            document.getElementById("lobbyPlayerCounter").textContent = `${onlinePlayersList.length} / 30 spelers`;
+
+            const shareUrl = buildShareUrlForRoom(onlineRoomCode);
+            document.getElementById("lobbyShareUrlPreview").textContent = shareUrl;
+            const qrCanvas = document.getElementById("roomQrCanvas");
+            QRGenerator.renderToCanvas(qrCanvas, shareUrl);
+
+            const listEl = document.getElementById("lobbyPlayersList");
+            listEl.innerHTML = "";
+            onlinePlayersList.forEach((p, idx) => {
+                const chip = document.createElement("div");
+                chip.className = "lobby-player-chip";
+                const isHostTag = p.id === onlineRoomData.hostId ? " 👑" : "";
+                chip.innerHTML = `
+                    <div class="player-badge" style="background:${p.badgeColor || BADGE_KLEUREN[idx % BADGE_KLEUREN.length]}">${idx + 1}</div>
+                    <span class="name-txt">${escapeHtml(p.name)}${isHostTag}</span>
+                `;
+                listEl.appendChild(chip);
+            });
+
+            const hostPanel = document.getElementById("hostControlsPanel");
+            const guestPanel = document.getElementById("guestWaitingPanel");
+            const startBtn = document.getElementById("btnHostStartOnlineGame");
+
+            if (isOnlineHost) {
+                hostPanel.classList.remove("hidden");
+                guestPanel.classList.add("hidden");
+                renderCategoryPills("onlineCategoryPills", (catKey) => {
+                    restPatchRoomMeta(onlineRoomCode, { category: catKey });
+                });
+                const count = onlinePlayersList.length;
+                if (count >= 2) {
+                    startBtn.disabled = false;
+                    startBtn.textContent = `🚀 START SPEL VOOR IEDEREEN (${count} spelers)`;
+                } else {
+                    startBtn.disabled = true;
+                    startBtn.textContent = "Wachten op 2e speler... (min. 2)";
+                }
+            } else {
+                hostPanel.classList.add("hidden");
+                guestPanel.classList.remove("hidden");
+                const catInfo = CATEGORIEEN[selectedCategory] || CATEGORIEEN.gemixt;
+                document.getElementById("guestCategoryPreview").textContent = `Gekozen categorie: ${catInfo.label}`;
+            }
+        }
+
+        function copyTextFallback(text, btnEl, successLabel, defaultLabel) {
+            const tempInput = document.createElement("input");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand("copy");
+                btnEl.textContent = successLabel;
+                setTimeout(() => { btnEl.textContent = defaultLabel; }, 2200);
+            } catch (_) {}
+            document.body.removeChild(tempInput);
+        }
+
+        document.getElementById("btnCopyShareLink").addEventListener("click", () => {
+            copyTextFallback(
+                buildShareUrlForRoom(onlineRoomCode),
+                document.getElementById("btnCopyShareLink"),
+                "✅ Link gekopieerd!",
+                "📋 Kopieer Deellink"
+            );
+        });
+
+        document.getElementById("btnCopyRoomCode").addEventListener("click", () => {
+            copyTextFallback(
+                onlineRoomCode,
+                document.getElementById("btnCopyRoomCode"),
+                "✅ Code gekopieerd!",
+                "🔢 Kopieer Code"
+            );
+        });
+
+        document.querySelectorAll("#onlineTimePills .time-pill").forEach(btn => {
+            btn.addEventListener("click", () => {
+                roundDurationSec = parseInt(btn.getAttribute("data-sec"), 10);
+                document.querySelectorAll("#onlineTimePills .time-pill").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                if (isOnlineHost && onlineRoomCode) {
+                    restPatchRoomMeta(onlineRoomCode, { durationSec: roundDurationSec });
+                }
+            });
+        });
+
+        document.getElementById("btnHostStartOnlineGame").addEventListener("click", () => {
+            if (!isOnlineHost || onlinePlayersList.length < 2) return;
+            const nextRound = (onlineRoomData?.round || 0) + 1;
+            const customVal = document.getElementById("inputOnlineCustomWord").value;
+            const chosenWord = resolveRoundWord(selectedCategory, customVal, [onlineRoomData?.word || ""]);
+            const endTimestamp = Date.now() + (roundDurationSec * 1000);
+
+            restPatchRoomMeta(onlineRoomCode, {
+                status: "drawing",
+                round: nextRound,
+                category: selectedCategory,
+                isCustomWord: isCustomWordActive,
+                word: chosenWord,
+                durationSec: roundDurationSec,
+                drawEndAt: endTimestamp
+            });
+        });
+
+        // --- ONLINE TEKENFASE ---
+        function beginOnlineDrawingPhase(drawEndAt) {
+            const catInfo = CATEGORIEEN[selectedCategory] || CATEGORIEEN.gemixt;
+            document.getElementById("activeDrawerTitle").textContent = `${myOnlineName} tekent:`;
+            document.getElementById("activeCategoryBadge").textContent = isCustomWordActive ? "✏️ Eigen opdracht" : catInfo.label;
+            document.getElementById("onlineDrawWaitingOverlay").classList.add("hidden");
+            document.getElementById("btnHostForceVote").classList.toggle("hidden", !isOnlineHost);
+            document.getElementById("btnDoneDrawing").disabled = false;
+            document.getElementById("btnDoneDrawing").textContent = "Klaar met tekenen! ✅";
+
+            setupFreshDrawingCanvas();
+            startSynchronizedTimer(drawEndAt);
+        }
+
+        function getCompressedDrawingDataUrl() {
+            if (!canvasEl) return "";
+            const offscreen = document.createElement("canvas");
+            offscreen.width = 480;
+            offscreen.height = 360;
+            const oCtx = offscreen.getContext("2d");
+            oCtx.fillStyle = "#ffffff";
+            oCtx.fillRect(0, 0, 480, 360);
+            oCtx.drawImage(canvasEl, 0, 0, 480, 360);
+            return offscreen.toDataURL("image/jpeg", 0.65);
+        }
+
+        function submitOnlineDrawing() {
+            if (hasSubmittedDrawing || gameMode !== "online") return;
+            hasSubmittedDrawing = true;
+            isDrawing = false;
+
+            const btnDone = document.getElementById("btnDoneDrawing");
+            btnDone.disabled = true;
+            btnDone.textContent = "Ingestuurd ✅";
+            document.getElementById("onlineDrawWaitingOverlay").classList.remove("hidden");
+
+            const compressedImg = getCompressedDrawingDataUrl();
+            restPutDrawing(onlineRoomCode, myPlayerId, {
+                round: onlineRoundNumber,
+                image: compressedImg,
+                submittedAt: Date.now()
+            });
+        }
+
+        document.getElementById("btnHostForceVote").addEventListener("click", () => {
+            if (isOnlineHost && onlineRoomCode) {
+                restPatchRoomMeta(onlineRoomCode, { status: "voting" });
+            }
+        });
+
+        // --- ONLINE ANONIEME TOP-3 STEMRONDE (15 PT, 10 PT, 5 PT) ---
+        function beginOnlineVotingPhase() {
+            document.getElementById("voterTitleText").textContent = "Anonieme Top-3 Stemronde";
+            document.getElementById("voteErrorMsg").classList.add("hidden");
+            const btnConfirm = document.getElementById("btnConfirmVotes");
+            btnConfirm.disabled = false;
+            btnConfirm.textContent = "Top 3 Stemmen Afronden ✅";
+
+            const round = onlineRoomData?.round || 1;
+            const drawingsMap = onlineRoomData?.drawings || {};
+
+            const allArtworks = onlinePlayersList.map(p => {
+                const d = drawingsMap[p.id];
+                const validImg = d && d.round === round && d.image ? d.image : createBlankWhiteDataUrl();
+                return {
+                    id: p.id,
+                    image: validImg
+                };
+            });
+
+            top3Assignments = { 15: null, 10: null, 5: null };
+            shuffledVotingGallery = shuffleArray(allArtworks);
+
+            const requiredCount = getRequiredTop3Count(shuffledVotingGallery, myPlayerId);
+            document.getElementById("voteRuleDesc").innerHTML =
+                `Kies jouw <strong>beste ${requiredCount} ${requiredCount === 1 ? "tekening" : "tekeningen"}</strong> door op <strong>15 pt</strong>, <strong>10 pt</strong> of <strong>5 pt</strong> te drukken!`;
+
+            updateTop3StatusPills(requiredCount);
+            renderAnonymousOverviewGallery(shuffledVotingGallery, myPlayerId);
+            switchView("vote");
+        }
+
+        function submitOnlineVotes() {
+            if (hasSubmittedVote) return;
+            const validationError = validateTop3Selection(shuffledVotingGallery, myPlayerId);
+            if (validationError) {
+                showVoteValidation(validationError);
+                return;
+            }
+
+            hasSubmittedVote = true;
+            const btnConfirm = document.getElementById("btnConfirmVotes");
+            btnConfirm.disabled = true;
+            btnConfirm.textContent = "Stem opgeslagen! Wachten op anderen... ⏳";
+
+            const payloadMap = {};
+            [15, 10, 5].forEach(pts => {
+                if (top3Assignments[pts] !== null) {
+                    payloadMap[top3Assignments[pts]] = pts;
+                }
+            });
+
+            restPutVote(onlineRoomCode, myPlayerId, {
+                round: onlineRoundNumber,
+                scores: payloadMap,
+                votedAt: Date.now()
+            });
+        }
+
+        document.getElementById("btnHostForceFinale").addEventListener("click", () => {
+            if (isOnlineHost && onlineRoomCode) {
+                restPatchRoomMeta(onlineRoomCode, { status: "finale" });
+            }
+        });
+
+        // --- ONLINE EREPODIUM (ONTHULLING) ---
+        function renderOnlineFinaleScreen() {
+            const round = onlineRoomData?.round || 1;
+            const drawingsMap = onlineRoomData?.drawings || {};
+            const votesMap = onlineRoomData?.votes || {};
+
+            const scoresMap = {};
+            onlinePlayersList.forEach(p => { scoresMap[p.id] = 0; });
+
+            onlinePlayersList.forEach(voter => {
+                const vEntry = votesMap[voter.id];
+                if (vEntry && vEntry.round === round && vEntry.scores) {
+                    Object.entries(vEntry.scores).forEach(([targetId, pts]) => {
+                        if (scoresMap[targetId] !== undefined) {
+                            scoresMap[targetId] += Number(pts) || 0;
+                        }
+                    });
+                }
+            });
+
+            const ranked = onlinePlayersList.map(p => {
+                const d = drawingsMap[p.id];
+                return {
+                    id: p.id,
+                    name: p.name,
+                    image: d && d.round === round && d.image ? d.image : createBlankWhiteDataUrl(),
+                    score: scoresMap[p.id] || 0
+                };
+            }).sort((a, b) => b.score - a.score);
+
+            displayPodiumAndGrid(onlineRoomData?.word || currentWord, ranked);
+
+            const nextBtn = document.getElementById("btnNextRound");
+            const guestNote = document.getElementById("guestFinaleWaitNote");
+            if (isOnlineHost) {
+                nextBtn.classList.remove("hidden");
+                guestNote.classList.add("hidden");
+            } else {
+                nextBtn.classList.add("hidden");
+                guestNote.classList.remove("hidden");
+            }
+        }
+
+        // --- 3. LOKAAL PASS & PLAY MODUS ---
+        document.getElementById("btnOpenLocalSetup").addEventListener("click", () => {
+            hideHomeAlert();
+            gameMode = "local";
+            const typedName = document.getElementById("inputPlayerName").value.trim();
+            if (typedName && !savedLocalNames[0]) {
+                savedLocalNames[0] = typedName;
+            }
+            renderCategoryPills("localCategoryPills");
+            renderLocalSetupUI();
+            switchView("localSetup");
+        });
+
+        document.getElementById("btnToggleLocalPlayersList").addEventListener("click", () => {
+            isLocalNamesExpanded = !isLocalNamesExpanded;
+            document.getElementById("localPlayerNameInputs").classList.toggle("hidden", !isLocalNamesExpanded);
+            document.getElementById("localPlayersCollapseArrow").textContent = isLocalNamesExpanded ? "▲ Inklappen" : "▼ Uitklappen";
+        });
+
+        function captureLocalNameInputs() {
+            document.querySelectorAll("#localPlayerNameInputs input").forEach((inp, idx) => {
+                savedLocalNames[idx] = inp.value;
+            });
+        }
+
+        function renderLocalSetupUI() {
+            document.getElementById("playerCountLabel").textContent = localNumPlayers;
+            document.getElementById("localPlayersCollapseTitle").textContent = `👥 Spelersnamen aanpassen (${localNumPlayers} spelers)`;
+            document.querySelectorAll("#presetCountPills .preset-pill").forEach(btn => {
+                btn.classList.toggle("active", parseInt(btn.getAttribute("data-count"), 10) === localNumPlayers);
+            });
+
+            const listEl = document.getElementById("localPlayerNameInputs");
+            listEl.innerHTML = "";
+            for (let i = 0; i < localNumPlayers; i++) {
+                const defaultName = `Speler ${i + 1}`;
+                const val = savedLocalNames[i] !== undefined ? savedLocalNames[i] : defaultName;
+                const badgeBg = BADGE_KLEUREN[i % BADGE_KLEUREN.length];
+                const row = document.createElement("div");
+                row.className = "player-row";
+                row.innerHTML = `
+                    <div class="player-badge" style="background:${badgeBg}">${i + 1}</div>
+                    <input type="text" value="${escapeHtmlAttr(val)}" placeholder="${defaultName}" maxlength="18">
+                `;
+                listEl.appendChild(row);
+            }
+        }
+
+        document.getElementById("btnMinusPlayer").addEventListener("click", () => {
+            if (localNumPlayers > 2) {
+                captureLocalNameInputs();
+                localNumPlayers--;
+                renderLocalSetupUI();
+            }
+        });
+
+        document.getElementById("btnPlusPlayer").addEventListener("click", () => {
+            if (localNumPlayers < 30) {
+                captureLocalNameInputs();
+                localNumPlayers++;
+                renderLocalSetupUI();
+            }
+        });
+
+        document.querySelectorAll("#presetCountPills .preset-pill").forEach(btn => {
+            btn.addEventListener("click", () => {
+                captureLocalNameInputs();
+                localNumPlayers = parseInt(btn.getAttribute("data-count"), 10);
+                renderLocalSetupUI();
+            });
+        });
+
+        document.querySelectorAll("#localTimePills .time-pill").forEach(btn => {
+            btn.addEventListener("click", () => {
+                roundDurationSec = parseInt(btn.getAttribute("data-sec"), 10);
+                document.querySelectorAll("#localTimePills .time-pill").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+            });
+        });
+
+        document.getElementById("btnStartLocalGame").addEventListener("click", () => {
+            captureLocalNameInputs();
+            localPlayers = [];
+            for (let i = 0; i < localNumPlayers; i++) {
+                const nm = savedLocalNames[i] ? savedLocalNames[i].trim() : "";
+                localPlayers.push({
+                    id: i,
+                    name: nm || `Speler ${i + 1}`,
+                    badgeColor: BADGE_KLEUREN[i % BADGE_KLEUREN.length],
+                    image: null,
+                    score: 0
+                });
+            }
+            startNewLocalRound();
+        });
+
+        function startNewLocalRound() {
+            hideConfetti();
+            const customVal = document.getElementById("inputLocalCustomWord").value;
+            currentWord = resolveRoundWord(selectedCategory, customVal);
+            localPlayers.forEach(p => { p.image = null; p.score = 0; });
+            localTurnIndex = 0;
+            localPhase = "draw";
+            openLocalPassScreen();
+        }
+
+        function openLocalPassScreen() {
+            const p = localPlayers[localTurnIndex];
+            document.getElementById("passBadgeText").textContent = `Beurt ${localTurnIndex + 1} van ${localPlayers.length}`;
+
+            const btnConfirm = document.getElementById("btnConfirmPass");
+            if (localPhase === "draw") {
+                document.getElementById("passHeadline").textContent = `Geef de telefoon aan ${p.name}!`;
+                document.getElementById("passSubMessage").innerHTML =
+                    `🙈 Niet spieken! Zorg dat alleen <strong>${escapeHtml(p.name)}</strong> nu op het scherm kijkt.`;
+                btnConfirm.textContent = "Ik ben klaar om te tekenen! 🎨";
+            } else {
+                document.getElementById("passHeadline").textContent = `Geef de telefoon aan Stemmer ${localTurnIndex + 1}!`;
+                document.getElementById("passSubMessage").innerHTML =
+                    `🎭 <strong>100% Anonieme stemronde!</strong> Kies jouw beste 3 kunstwerken en geef <strong>15 pt</strong>, <strong>10 pt</strong> en <strong>5 pt</strong>.`;
+                btnConfirm.textContent = "Ik ben klaar om anoniem te stemmen! 🏆";
+            }
+            switchView("pass");
+        }
+
+        document.getElementById("btnConfirmPass").addEventListener("click", () => {
+            if (localPhase === "draw") {
+                const p = localPlayers[localTurnIndex];
+                const catInfo = CATEGORIEEN[selectedCategory] || CATEGORIEEN.gemixt;
+                document.getElementById("activeDrawerTitle").textContent = `${p.name} tekent:`;
+                document.getElementById("activeCategoryBadge").textContent = isCustomWordActive ? "✏️ Eigen opdracht" : catInfo.label;
+                document.getElementById("onlineDrawWaitingOverlay").classList.add("hidden");
+                document.getElementById("btnDoneDrawing").disabled = false;
+                document.getElementById("btnDoneDrawing").textContent = "Klaar! Volgende ✅";
+                setupFreshDrawingCanvas();
+                startLocalCountdown();
+            } else {
+                beginLocalVotingTurn();
+            }
+        });
+
+        function finishLocalDrawingTurn() {
+            clearInterval(countdownTimer);
+            isDrawing = false;
+            localPlayers[localTurnIndex].image = canvasEl.toDataURL("image/png");
+            localTurnIndex++;
+            if (localTurnIndex < localPlayers.length) {
+                openLocalPassScreen();
+            } else {
+                shuffledVotingGallery = shuffleArray(localPlayers.map(p => ({
+                    id: p.id,
+                    image: p.image
+                })));
+                localPhase = "vote";
+                localTurnIndex = 0;
+                openLocalPassScreen();
+            }
+        }
+
+        function beginLocalVotingTurn() {
+            const voter = localPlayers[localTurnIndex];
+            const isLastVoter = localTurnIndex === localPlayers.length - 1;
+            document.getElementById("voterTitleText").textContent = `Stemmer ${localTurnIndex + 1} van ${localPlayers.length}`;
+            document.getElementById("voteErrorMsg").classList.add("hidden");
+            document.getElementById("onlineVoteCounterBadge").textContent = `Stemmer ${localTurnIndex + 1}/${localPlayers.length}`;
+            document.getElementById("btnHostForceFinale").classList.add("hidden");
+
+            const btnConfirm = document.getElementById("btnConfirmVotes");
+            btnConfirm.disabled = false;
+            btnConfirm.textContent = isLastVoter ? "Stemmen Afronden & Onthullen 🏆" : "Volgende Stemmer ➡️";
+
+            top3Assignments = { 15: null, 10: null, 5: null };
+
+            const requiredCount = getRequiredTop3Count(shuffledVotingGallery, voter.id);
+            document.getElementById("voteRuleDesc").innerHTML =
+                `Kies jouw <strong>beste ${requiredCount} ${requiredCount === 1 ? "tekening" : "tekeningen"}</strong> door op <strong>15 pt</strong>, <strong>10 pt</strong> of <strong>5 pt</strong> te drukken!`;
+
+            updateTop3StatusPills(requiredCount);
+            renderAnonymousOverviewGallery(shuffledVotingGallery, voter.id);
+            switchView("vote");
+        }
+
+        function submitLocalVotes() {
+            const voter = localPlayers[localTurnIndex];
+            const validationError = validateTop3Selection(shuffledVotingGallery, voter.id);
+            if (validationError) {
+                showVoteValidation(validationError);
+                return;
+            }
+
+            [15, 10, 5].forEach(pts => {
+                const targetId = top3Assignments[pts];
+                if (targetId !== null) {
+                    const targetPlayer = localPlayers.find(p => p.id === targetId);
+                    if (targetPlayer) targetPlayer.score += pts;
+                }
+            });
+
+            localTurnIndex++;
+            if (localTurnIndex < localPlayers.length) {
+                openLocalPassScreen();
+            } else {
+                const ranked = [...localPlayers].sort((a, b) => b.score - a.score);
+                displayPodiumAndGrid(currentWord, ranked);
+                document.getElementById("btnNextRound").classList.remove("hidden");
+                document.getElementById("guestFinaleWaitNote").classList.add("hidden");
+            }
+        }
+
+        // --- TEKENCANVAS, KLEURPALET & VULEMMERTJE (FLOOD FILL) ---
+        function initColorPalette() {
+            const grid = document.getElementById("colorSwatches");
+            grid.innerHTML = "";
+
+            PALET_KLEUREN.forEach((c, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "color-btn" + (idx === 0 ? " active" : "");
+                btn.style.backgroundColor = c.hex;
+                btn.title = c.name;
+                btn.addEventListener("click", () => {
+                    activeColor = c.hex;
+                    if (activeTool === "eraser") setActiveTool("brush");
+                    document.querySelectorAll(".color-btn").forEach(b => b.classList.remove("active"));
+                    const customWrap = document.getElementById("customColorPickerWrap");
+                    if (customWrap) customWrap.classList.remove("active");
+                    btn.classList.add("active");
+                });
+                grid.appendChild(btn);
+            });
+
+            const customWrap = document.createElement("label");
+            customWrap.id = "customColorPickerWrap";
+            customWrap.className = "custom-color-wrap";
+            customWrap.title = "Kies zelf een kleur";
+            customWrap.innerHTML = `
+                <span class="custom-color-plus">+</span>
+                <input type="color" id="freeColorInput" value="#ff0080">
+            `;
+            const colorInput = customWrap.querySelector("#freeColorInput");
+            const applyFree = (val) => {
+                activeColor = val;
+                if (activeTool === "eraser") setActiveTool("brush");
+                document.querySelectorAll(".color-btn").forEach(b => b.classList.remove("active"));
+                customWrap.classList.add("active");
+                customWrap.style.background = val;
+            };
+            colorInput.addEventListener("input", e => applyFree(e.target.value));
+            colorInput.addEventListener("change", e => applyFree(e.target.value));
+            grid.appendChild(customWrap);
+        }
+
+        function setActiveTool(toolName) {
+            activeTool = toolName;
+            document.getElementById("btnToolBucket").classList.toggle("bucket-active", toolName === "bucket");
+            document.getElementById("btnToolEraser").classList.toggle("active", toolName === "eraser");
+
+            if (toolName === "eraser") {
+                document.querySelectorAll(".color-btn").forEach(b => b.classList.remove("active"));
+                const customWrap = document.getElementById("customColorPickerWrap");
+                if (customWrap) customWrap.classList.remove("active");
+            } else {
+                const idx = PALET_KLEUREN.findIndex(c => c.hex === activeColor);
+                const swatches = document.querySelectorAll(".color-btn");
+                if (idx >= 0 && swatches[idx]) swatches[idx].classList.add("active");
+                else {
+                    const customWrap = document.getElementById("customColorPickerWrap");
+                    if (customWrap) customWrap.classList.add("active");
+                }
+            }
+        }
+
+        document.querySelectorAll(".brush-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                activeSize = parseInt(btn.getAttribute("data-size"), 10);
+                setActiveTool("brush");
+                document.querySelectorAll(".brush-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+            });
+        });
+
+        document.getElementById("btnToolBucket").addEventListener("click", () => {
+            setActiveTool(activeTool === "bucket" ? "brush" : "bucket");
+        });
+
+        document.getElementById("btnToolEraser").addEventListener("click", () => {
+            setActiveTool(activeTool === "eraser" ? "brush" : "eraser");
+        });
+
+        function hexToRgba(hex) {
+            const clean = hex.replace("#", "");
+            const full = clean.length === 3
+                ? clean.split("").map(ch => ch + ch).join("")
+                : clean;
+            const num = parseInt(full, 16);
+            return [(num >> 16) & 255, (num >> 8) & 255, num & 255, 255];
+        }
+
+        function floodFillCanvas(startX, startY, fillHex) {
+            const width = canvasEl.width;
+            const height = canvasEl.height;
+            const sx = Math.floor(startX);
+            const sy = Math.floor(startY);
+            if (sx < 0 || sy < 0 || sx >= width || sy >= height) return;
+
+            const imgData = ctx.getImageData(0, 0, width, height);
+            const data = imgData.data;
+            const startIdx = (sy * width + sx) * 4;
+
+            const targetR = data[startIdx];
+            const targetG = data[startIdx + 1];
+            const targetB = data[startIdx + 2];
+
+            const [fillR, fillG, fillB] = hexToRgba(fillHex);
+
+            if (Math.abs(targetR - fillR) <= 4 && Math.abs(targetG - fillG) <= 4 && Math.abs(targetB - fillB) <= 4) {
+                return;
+            }
+
+            const tolerance = 38;
+            const visited = new Uint8Array(width * height);
+            const stack = [sx, sy];
+
+            const matchesTarget = (pixelIdx) => {
+                return (
+                    Math.abs(data[pixelIdx] - targetR) <= tolerance &&
+                    Math.abs(data[pixelIdx + 1] - targetG) <= tolerance &&
+                    Math.abs(data[pixelIdx + 2] - targetB) <= tolerance
+                );
+            };
+
+            while (stack.length > 0) {
+                const y = stack.pop();
+                const x = stack.pop();
+                const pos = y * width + x;
+                if (visited[pos]) continue;
+
+                const idx = pos * 4;
+                if (!matchesTarget(idx)) continue;
+
+                visited[pos] = 1;
+                data[idx] = fillR;
+                data[idx + 1] = fillG;
+                data[idx + 2] = fillB;
+                data[idx + 3] = 255;
+
+                if (x > 0 && !visited[pos - 1]) stack.push(x - 1, y);
+                if (x < width - 1 && !visited[pos + 1]) stack.push(x + 1, y);
+                if (y > 0 && !visited[pos - width]) stack.push(x, y - 1);
+                if (y < height - 1 && !visited[pos + width]) stack.push(x, y + 1);
+            }
+
+            ctx.putImageData(imgData, 0, 0);
+        }
+
+        document.getElementById("btnToggleWordEye").addEventListener("click", () => {
+            isWordMasked = !isWordMasked;
+            updateWordVisibilityUI();
+        });
+
+        function updateWordVisibilityUI() {
+            const wordEl = document.getElementById("secretPromptDisplay");
+            const eyeSvg = document.getElementById("eyeIconSvg");
+            if (isWordMasked) {
+                wordEl.textContent = "••••••••••";
+                eyeSvg.innerHTML = `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>`;
+            } else {
+                wordEl.textContent = currentWord;
+                eyeSvg.innerHTML = `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>`;
+            }
+        }
+
+        function saveUndoSnapshot() {
+            if (!canvasEl) return;
+            if (undoHistory.length >= 15) undoHistory.shift();
+            undoHistory.push(canvasEl.toDataURL("image/png"));
+            document.getElementById("btnUndoStroke").disabled = undoHistory.length <= 1;
+        }
+
+        document.getElementById("btnUndoStroke").addEventListener("click", () => {
+            if (undoHistory.length <= 1) return;
+            undoHistory.pop();
+            const img = new Image();
+            img.onload = () => {
+                ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+                ctx.drawImage(img, 0, 0, canvasEl.width, canvasEl.height);
+            };
+            img.src = undoHistory[undoHistory.length - 1];
+            document.getElementById("btnUndoStroke").disabled = undoHistory.length <= 1;
+        });
+
+        document.getElementById("btnClearCanvas").addEventListener("click", () => {
+            const btn = document.getElementById("btnClearCanvas");
+            if (!isClearArmed) {
+                isClearArmed = true;
+                btn.classList.add("danger-confirm");
+                btn.textContent = "Zeker wissen?";
+                clearTimeout(clearConfirmTimeout);
+                clearConfirmTimeout = setTimeout(() => {
+                    isClearArmed = false;
+                    btn.classList.remove("danger-confirm");
+                    btn.textContent = "🗑️ Wissen";
+                }, 2600);
+                return;
+            }
+            clearTimeout(clearConfirmTimeout);
+            isClearArmed = false;
+            btn.classList.remove("danger-confirm");
+            btn.textContent = "🗑️ Wissen";
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvasEl.width, canvasEl.height);
+            saveUndoSnapshot();
+        });
+
+        function setupFreshDrawingCanvas() {
+            isWordMasked = false;
+            updateWordVisibilityUI();
+            activeColor = PALET_KLEUREN[0].hex;
+            activeSize = 9;
+            setActiveTool("brush");
+            document.querySelectorAll(".brush-btn").forEach(b => {
+                b.classList.toggle("active", b.getAttribute("data-size") === "9");
+            });
+            initColorPalette();
+
+            switchView("draw");
+
+            canvasEl = document.getElementById("drawCanvas");
+            ctx = canvasEl.getContext("2d", { willReadFrequently: true });
+            const rect = canvasEl.parentElement.getBoundingClientRect();
+            canvasEl.width = Math.max(240, Math.round(rect.width));
+            canvasEl.height = Math.max(200, Math.round(rect.height));
+
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvasEl.width, canvasEl.height);
+            undoHistory = [];
+            saveUndoSnapshot();
+
+            const getCoords = (e) => {
+                const r = canvasEl.getBoundingClientRect();
+                const src = e.touches ? e.touches[0] : e;
+                return { x: src.clientX - r.left, y: src.clientY - r.top };
+            };
+
+            canvasEl.onmousedown = canvasEl.ontouchstart = (e) => {
+                if (hasSubmittedDrawing && gameMode === "online") return;
+                if (e.cancelable) e.preventDefault();
+                const pos = getCoords(e);
+
+                if (activeTool === "bucket") {
+                    floodFillCanvas(pos.x, pos.y, activeColor);
+                    saveUndoSnapshot();
+                    return;
+                }
+
+                isDrawing = true;
+                ctx.beginPath();
+                ctx.moveTo(pos.x, pos.y);
+                ctx.lineCap = "round";
+                ctx.lineJoin = "round";
+                ctx.lineWidth = activeTool === "eraser" ? 26 : activeSize;
+                ctx.strokeStyle = activeTool === "eraser" ? "#ffffff" : activeColor;
+                ctx.lineTo(pos.x + 0.1, pos.y + 0.1);
+                ctx.stroke();
+            };
+
+            canvasEl.onmousemove = canvasEl.ontouchmove = (e) => {
+                if (!isDrawing || activeTool === "bucket") return;
+                if (e.cancelable) e.preventDefault();
+                const pos = getCoords(e);
+                ctx.lineCap = "round";
+                ctx.lineJoin = "round";
+                ctx.lineWidth = activeTool === "eraser" ? 26 : activeSize;
+                ctx.strokeStyle = activeTool === "eraser" ? "#ffffff" : activeColor;
+                ctx.lineTo(pos.x, pos.y);
+                ctx.stroke();
+            };
+
+            window.onmouseup = canvasEl.ontouchend = canvasEl.ontouchcancel = () => {
+                if (!isDrawing) return;
+                isDrawing = false;
+                saveUndoSnapshot();
+            };
+        }
+
+        function startSynchronizedTimer(endAtMs) {
+            clearInterval(countdownTimer);
+            const tick = () => {
+                const left = Math.max(0, Math.ceil((endAtMs - Date.now()) / 1000));
+                secondsRemaining = left;
+                updateClockUI();
+                if (left <= 0) {
+                    clearInterval(countdownTimer);
+                    submitOnlineDrawing();
+                }
+            };
+            tick();
+            countdownTimer = setInterval(tick, 300);
+        }
+
+        function startLocalCountdown() {
+            clearInterval(countdownTimer);
+            secondsRemaining = roundDurationSec;
+            updateClockUI();
+            countdownTimer = setInterval(() => {
+                secondsRemaining--;
+                updateClockUI();
+                if (secondsRemaining <= 0) {
+                    finishLocalDrawingTurn();
+                }
+            }, 1000);
+        }
+
+        function updateClockUI() {
+            const badge = document.getElementById("clockDisplay");
+            const bar = document.getElementById("clockProgressBar");
+            badge.textContent = `${secondsRemaining}s`;
+            bar.style.width = `${Math.min(100, (secondsRemaining / roundDurationSec) * 100)}%`;
+
+            if (secondsRemaining <= 10) {
+                badge.classList.add("danger");
+                bar.style.backgroundColor = "#ef4444";
+            } else if (secondsRemaining <= Math.floor(roundDurationSec * 0.45)) {
+                badge.classList.remove("danger");
+                bar.style.backgroundColor = "#f59e0b";
+            } else {
+                badge.classList.remove("danger");
+                bar.style.backgroundColor = "#10b981";
+            }
+        }
+
+        document.getElementById("btnDoneDrawing").addEventListener("click", () => {
+            if (gameMode === "online") submitOnlineDrawing();
+            else finishLocalDrawingTurn();
+        });
+
+        // --- OVERZICHTS- & ANONIEME TOP-3 STEMGALERIJ (15 PT, 10 PT, 5 PT) ---
+        function getRequiredTop3Count(items, voterId) {
+            const eligibleOthers = items.filter(it => String(it.id) !== String(voterId));
+            return Math.min(3, eligibleOthers.length);
+        }
+
+        function validateTop3Selection(items, voterId) {
+            const required = getRequiredTop3Count(items, voterId);
+            if (required >= 1 && top3Assignments[15] === null) {
+                return "Kies eerst jouw #1 favoriet en geef die 15 pt! 🥇";
+            }
+            if (required >= 2 && top3Assignments[10] === null) {
+                return "Kies ook jouw #2 favoriet en geef die 10 pt! 🥈";
+            }
+            if (required >= 3 && top3Assignments[5] === null) {
+                return "Kies nog een #3 favoriet voor 5 pt! 🥉";
+            }
+            return null;
+        }
+
+        function getArtworkLabelByTargetId(items, targetId) {
+            const idx = items.findIndex(it => String(it.id) === String(targetId));
+            return idx >= 0 ? `#${idx + 1}` : "nog kiezen";
+        }
+
+        function updateTop3StatusPills(requiredCount) {
+            const pill15 = document.getElementById("pillSlot15");
+            const pill10 = document.getElementById("pillSlot10");
+            const pill5 = document.getElementById("pillSlot5");
+
+            pill15.classList.toggle("hidden", requiredCount < 1);
+            pill10.classList.toggle("hidden", requiredCount < 2);
+            pill5.classList.toggle("hidden", requiredCount < 3);
+
+            pill15.classList.toggle("assigned-15", top3Assignments[15] !== null);
+            pill15.textContent = `🥇 15 pt: ${top3Assignments[15] !== null ? getArtworkLabelByTargetId(shuffledVotingGallery, top3Assignments[15]) : "nog kiezen"}`;
+
+            pill10.classList.toggle("assigned-10", top3Assignments[10] !== null);
+            pill10.textContent = `🥈 10 pt: ${top3Assignments[10] !== null ? getArtworkLabelByTargetId(shuffledVotingGallery, top3Assignments[10]) : "nog kiezen"}`;
+
+            pill5.classList.toggle("assigned-5", top3Assignments[5] !== null);
+            pill5.textContent = `🥉 5 pt: ${top3Assignments[5] !== null ? getArtworkLabelByTargetId(shuffledVotingGallery, top3Assignments[5]) : "nog kiezen"}`;
+        }
+
+        function getAssignedTierForTarget(targetId) {
+            if (String(top3Assignments[15]) === String(targetId)) return 15;
+            if (String(top3Assignments[10]) === String(targetId)) return 10;
+            if (String(top3Assignments[5]) === String(targetId)) return 5;
+            return 0;
+        }
+
+        function renderAnonymousOverviewGallery(items, voterId) {
+            const container = document.getElementById("voteGalleryContainer");
+            const total = items.length;
+            const requiredCount = getRequiredTop3Count(items, voterId);
+
+            let gridClass = "overview-gallery-grid";
+            if (total >= 13) gridClass += " cols-5";
+            else if (total >= 7) gridClass += " cols-4";
+            else if (total >= 3) gridClass += " cols-3";
+            container.className = gridClass;
+            container.innerHTML = "";
+
+            items.forEach((item, idx) => {
+                const isMine = String(item.id) === String(voterId);
+                const assignedTier = getAssignedTierForTarget(item.id);
+                const anonTitle = `Kunstwerk #${idx + 1}`;
+
+                const tile = document.createElement("div");
+                tile.className = "art-tile" +
+                    (isMine ? " is-mine" : "") +
+                    (assignedTier === 15 ? " picked-15" : "") +
+                    (assignedTier === 10 ? " picked-10" : "") +
+                    (assignedTier === 5 ? " picked-5" : "");
+
+                let footerHtml = "";
+                if (isMine) {
+                    footerHtml = `<div class="mine-tag">Jouw kunstwerk (geen stem mogelijk)</div>`;
+                } else {
+                    const availableTiers = [15, 10, 5].slice(0, requiredCount);
+                    footerHtml = `
+                        <div class="anon-label">${anonTitle}</div>
+                        <div class="points-3-row" data-target-id="${item.id}" style="grid-template-columns: repeat(${availableTiers.length}, 1fr);">
+                            ${availableTiers.map(pts => `
+                                <button type="button" class="pt-vote-btn ${assignedTier === pts ? `active-${pts}` : ""}" data-pts="${pts}">${pts} pt</button>
+                            `).join("")}
+                        </div>
+                    `;
+                }
+
+                tile.innerHTML = `
+                    <div class="art-img-wrap" data-zoom-idx="${idx}">
+                        <img src="${item.image}" alt="${anonTitle}">
+                        <button type="button" class="zoom-hint-btn" title="Vergroten">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                        </button>
+                    </div>
+                    ${footerHtml}
+                `;
+                container.appendChild(tile);
+            });
+
+            // Vergroten zonder spelersnaam (100% anoniem!)
+            container.querySelectorAll(".art-img-wrap").forEach(wrap => {
+                wrap.addEventListener("click", () => {
+                    const idx = parseInt(wrap.getAttribute("data-zoom-idx"), 10);
+                    const target = items[idx];
+                    if (target) openZoomModal(`Kunstwerk #${idx + 1}`, target.image);
+                });
+            });
+
+            // Top-3 knoppen (15 pt, 10 pt, 5 pt)
+            container.querySelectorAll(".points-3-row").forEach(row => {
+                const rawId = row.getAttribute("data-target-id");
+                const targetId = gameMode === "local" ? parseInt(rawId, 10) : rawId;
+
+                row.querySelectorAll(".pt-vote-btn").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        document.getElementById("voteErrorMsg").classList.add("hidden");
+                        const pts = parseInt(btn.getAttribute("data-pts"), 10);
+
+                        if (String(top3Assignments[pts]) === String(targetId)) {
+                            top3Assignments[pts] = null;
+                        } else {
+                            [15, 10, 5].forEach(otherPts => {
+                                if (String(top3Assignments[otherPts]) === String(targetId)) {
+                                    top3Assignments[otherPts] = null;
+                                }
+                            });
+                            top3Assignments[pts] = targetId;
+                        }
+
+                        updateTop3StatusPills(requiredCount);
+                        renderAnonymousOverviewGallery(items, voterId);
+                    });
+                });
+            });
+        }
+
+        function showVoteValidation(msg) {
+            const box = document.getElementById("voteErrorMsg");
+            box.textContent = msg;
+            box.classList.remove("hidden");
+        }
+
+        document.getElementById("btnConfirmVotes").addEventListener("click", () => {
+            if (gameMode === "online") submitOnlineVotes();
+            else submitLocalVotes();
+        });
+
+        // --- PODIUM & CONFETTI (ONTHULLING VAN ECHTE NAMEN) ---
+        function displayPodiumAndGrid(wordUsed, rankedList) {
+            document.getElementById("finalePromptWord").textContent = wordUsed;
+            const podiumEl = document.getElementById("podiumDisplay");
+            podiumEl.innerHTML = "";
+
+            const order = [];
+            if (rankedList[1]) order.push({ player: rankedList[1], cls: "rank-2", pos: "2e" });
+            if (rankedList[0]) order.push({ player: rankedList[0], cls: "rank-1", pos: "1e" });
+            if (rankedList[2]) order.push({ player: rankedList[2], cls: "rank-3", pos: "3e" });
+
+            order.forEach(slot => {
+                const col = document.createElement("div");
+                col.className = "podium-place";
+                col.innerHTML = `
+                    <img src="${slot.player.image}" alt="Tekening" class="podium-art-thumb">
+                    <div class="podium-player-name">${escapeHtml(slot.player.name)}</div>
+                    <div class="podium-block ${slot.cls}">
+                        <span>${slot.pos}</span>
+                        <span class="podium-score-tag">${slot.player.score} pt</span>
+                    </div>
+                `;
+                col.querySelector(".podium-art-thumb").addEventListener("click", () => {
+                    openZoomModal(`${slot.pos} plaats: ${slot.player.name}`, slot.player.image);
+                });
+                podiumEl.appendChild(col);
+            });
+
+            const finalGrid = document.getElementById("finaleGalleryGrid");
+            finalGrid.innerHTML = "";
+            rankedList.forEach((p, idx) => {
+                const card = document.createElement("div");
+                card.className = "final-item";
+                card.innerHTML = `
+                    <img src="${p.image}" alt="Tekening">
+                    <div style="font-weight:900; font-size:0.82rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">#${idx + 1} ${escapeHtml(p.name)}</div>
+                    <div style="font-weight:900; font-size:0.78rem; color:var(--primary);">${p.score} punten 🏆</div>
+                `;
+                card.addEventListener("click", () => openZoomModal(`#${idx + 1} ${p.name} (${p.score} pt)`, p.image));
+                finalGrid.appendChild(card);
+            });
+
+            switchView("finale");
+            launchConfetti();
+        }
+
+        document.getElementById("btnNextRound").addEventListener("click", () => {
+            if (gameMode === "online") {
+                if (!isOnlineHost) return;
+                hideConfetti();
+                const nextRound = (onlineRoomData?.round || 1) + 1;
+                const customVal = document.getElementById("inputOnlineCustomWord").value;
+                const chosenWord = resolveRoundWord(selectedCategory, customVal, [onlineRoomData?.word || ""]);
+                const endTimestamp = Date.now() + (roundDurationSec * 1000);
+
+                restPatchRoomMeta(onlineRoomCode, {
+                    status: "drawing",
+                    round: nextRound,
+                    category: selectedCategory,
+                    isCustomWord: isCustomWordActive,
+                    word: chosenWord,
+                    durationSec: roundDurationSec,
+                    drawEndAt: endTimestamp
+                });
+            } else {
+                startNewLocalRound();
+            }
+        });
+
+        // --- VERGROOTGLAS MODAL & HELPERS ---
+        function openZoomModal(title, src) {
+            document.getElementById("zoomAuthorTitle").textContent = title;
+            document.getElementById("zoomImageEl").src = src;
+            document.getElementById("zoomModal").classList.remove("hidden");
+        }
+
+        document.getElementById("btnCloseZoom").addEventListener("click", () => {
+            document.getElementById("zoomModal").classList.add("hidden");
+        });
+
+        document.getElementById("zoomModal").addEventListener("click", (e) => {
+            if (e.target.id === "zoomModal") document.getElementById("zoomModal").classList.add("hidden");
+        });
+
+        function createBlankWhiteDataUrl() {
+            const c = document.createElement("canvas");
+            c.width = 160;
+            c.height = 120;
+            const cx = c.getContext("2d");
+            cx.fillStyle = "#ffffff";
+            cx.fillRect(0, 0, 160, 120);
+            return c.toDataURL("image/jpeg", 0.5);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function escapeHtmlAttr(str) {
+            return String(str).replace(/"/g, "&quot;");
+        }
+
+        function launchConfetti() {
+            const container = document.getElementById("confettiContainer");
+            container.innerHTML = "";
+            container.classList.remove("hidden");
+            const colors = ["#ef4444", "#3b82f6", "#10b981", "#facc15", "#ec4899", "#8b5cf6", "#f97316"];
+            for (let i = 0; i < 75; i++) {
+                const piece = document.createElement("div");
+                piece.className = "confetti-piece";
+                piece.style.left = Math.random() * 100 + "vw";
+                piece.style.backgroundColor = colors[i % colors.length];
+                piece.style.animationDuration = (Math.random() * 2.5 + 2) + "s";
+                piece.style.animationDelay = (Math.random() * 1.5) + "s";
+                container.appendChild(piece);
+            }
+        }
+
+        function hideConfetti() {
+            const container = document.getElementById("confettiContainer");
+            container.classList.add("hidden");
+            container.innerHTML = "";
+        }
+
+        // --- INITIALISATIE & URL ?room=XXXX DETECTIE ---
+        window.addEventListener("load", () => {
+            updateConnectionStatusUI();
+
+            const params = new URLSearchParams(window.location.search);
+            const roomParam = (params.get("room") || "").replace(/\D/g, "").slice(0, 4);
+            if (roomParam.length === 4) {
+                document.getElementById("qrWelcomeHeading").textContent = `Welkom in Kamer #${roomParam}!`;
+                document.getElementById("btnQrDirectJoinSubmit").dataset.roomCode = roomParam;
+                document.getElementById("inputRoomCode").value = roomParam;
+                document.getElementById("qrDirectJoinBanner").classList.remove("hidden");
+                document.getElementById("standardHomeOptions").classList.add("hidden");
+                setTimeout(() => document.getElementById("inputQrPlayerName").focus(), 100);
+            }
+        });
+    })();
+    </script>
+</body>
+</html>
